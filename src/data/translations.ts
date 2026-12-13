@@ -5,9 +5,9 @@ export const UNIT_PRICE = 5605;
 export const MRP_PRICE = 8999;
 
 export const ASSETS = {
-  controllerHero: '/src/assets/images/ruvix_controller_hero_1797181438640.jpg',
+  controllerHero: '/assets/aistudio/1797188987585_e1a5995f.png',
   industrialInternals: '/src/assets/images/ruvix_industrial_internals_1797181440036.jpg',
-  completeKit: '/src/assets/images/ruvix_complete_kit_1797181440618.jpg',
+  completeKit: '/assets/aistudio/1797188987585_e1a5995f.png',
 } as const;
 
 export const BRANCHES = [

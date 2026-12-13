@@ -34,7 +34,7 @@ interface RegisteredSerialRecord {
 const REGISTERED_SERIALS_KEY = 'ruvix_registered_serials';
 const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 const WEB3FORMS_ACCESS_KEY =
-  import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '65edeef7-5aca-4919-8939-2a68a0a7b997';
+  import.meta.env?.VITE_WEB3FORMS_ACCESS_KEY || '65edeef7-5aca-4919-8939-2a68a0a7b997';
 
 const BRANCH_CITY_PREFIXES: Record<OrderBranchId, string> = {
   mysuru: 'Mysuru, ',

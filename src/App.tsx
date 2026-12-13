@@ -210,17 +210,19 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Studio Product Visual */}
-              <div className="lg:col-span-5 flex flex-col">
-                <div className="relative flex-1 min-h-[280px] rounded-2xl overflow-hidden border border-[#d4af37]/50 bg-[#0a192f]">
-                  <ResilientImage
-                    src={ASSETS.controllerHero}
-                    alt="RUVIX IP65 Waterproof Smart Automatic Water Level Controller with blue and green LED indicators and metallic auto/manual switch"
-                    fallbackTitle="RUVIX Smart Water Level Controller (IP65)"
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0a192f]/95 via-[#0a192f]/65 to-transparent p-4 pt-10">
-                    <p className="text-xs font-medium text-[#f3e5ab]">
+              {/* Real RUVIX Controller Product Visual */}
+              <div className="lg:col-span-5 flex flex-col justify-center">
+                <div className="rounded-2xl overflow-hidden border border-[#d4af37]/60 bg-[#06101f] p-3 sm:p-4 shadow-xl flex flex-col justify-between">
+                  <div className="w-full aspect-[3/2] rounded-xl overflow-hidden bg-[#f1f2f4] flex items-center justify-center">
+                    <ResilientImage
+                      src={ASSETS.controllerHero}
+                      alt="Real studio photograph of RUVIX Control Systems Smart Automatic Water Level Controller showing Main Power switch, Auto/Manual Bypass switch, Tank Water OK and Sump Water OK blue LEDs, Pump Motor ON green LED, and fuse"
+                      fallbackTitle="RUVIX Smart Water Level Controller (IP65)"
+                      className="w-full h-full object-contain object-center"
+                    />
+                  </div>
+                  <div className="pt-3 px-1 text-center">
+                    <p className="text-xs font-semibold text-[#f3e5ab] leading-relaxed">
                       {t.hero.photoCaption}
                     </p>
                   </div>
@@ -256,15 +258,17 @@ export default function App() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            {/* Left: Box Contents + Complete Kit Photography */}
+            {/* Left: Box Contents + Real RUVIX Product Photography */}
             <div className="lg:col-span-7 bg-white border border-[#e6d5b8] rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between">
-              <div className="aspect-[16/9] w-full overflow-hidden border-b border-[#e6d5b8] bg-[#f5efe4]">
-                <ResilientImage
-                  src={ASSETS.completeKit}
-                  alt="Complete RUVIX box contents including IP65 controller unit, 3m tank float switch, 5m sump float switch, mounting screws, and wiring guide"
-                  fallbackTitle="RUVIX Complete Ready-to-Install Hardware Kit"
-                  className="w-full h-full object-cover"
-                />
+              <div className="w-full border-b border-[#e6d5b8] bg-[#f1f2f4] p-3 sm:p-4">
+                <div className="aspect-[3/2] w-full rounded-xl overflow-hidden bg-[#f1f2f4] flex items-center justify-center">
+                  <ResilientImage
+                    src={ASSETS.completeKit}
+                    alt="RUVIX Smart Automatic Water Level Controller real unit with front toggle switches, status indicators, and fuse"
+                    fallbackTitle="RUVIX Complete Ready-to-Install Hardware Kit"
+                    className="w-full h-full object-contain object-center"
+                  />
+                </div>
               </div>
 
               <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">

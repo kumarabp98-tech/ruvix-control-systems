@@ -1,5 +1,15 @@
-import { useEffect, useState, type FormEvent } from 'react';
-import { Check, Copy, ExternalLink, MapPin, Minus, Plus, ShieldCheck } from 'lucide-react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import {
+  AlertTriangle,
+  Check,
+  ChevronDown,
+  Copy,
+  ExternalLink,
+  MapPin,
+  Minus,
+  Plus,
+  ShieldCheck,
+} from 'lucide-react';
 import {
   COMPANY_WA,
   CONTENT,
@@ -14,6 +24,14 @@ interface OrderAndWarrantySectionProps {
   prefilledReferralCode: string;
 }
 
+interface RegisteredSerialRecord {
+  serial: string;
+  customerName: string;
+  purchaseDate: string;
+  registeredAt: string;
+}
+
+const REGISTERED_SERIALS_KEY = 'ruvix_registered_serials';
 const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 const WEB3FORMS_ACCESS_KEY =
   import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '65edeef7-5aca-4919-8939-2a68a0a7b997';
@@ -26,6 +44,30 @@ const BRANCH_CITY_PREFIXES: Record<OrderBranchId, string> = {
 };
 
 const KNOWN_PREFIX_REGEX = /^(Mysuru|Bengaluru|Hassan),\s*/i;
+
+function getRegisteredSerials(): Record<string, RegisteredSerialRecord> {
+  try {
+    const raw = localStorage.getItem(REGISTERED_SERIALS_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+      return parsed as Record<string, RegisteredSerialRecord>;
+    }
+    return {};
+  } catch {
+    return {};
+  }
+}
+
+function saveRegisteredSerial(record: RegisteredSerialRecord) {
+  try {
+    const existing = getRegisteredSerials();
+    existing[record.serial] = record;
+    localStorage.setItem(REGISTERED_SERIALS_KEY, JSON.stringify(existing));
+  } catch {
+    // Ignore storage quota or private-browsing errors gracefully
+  }
+}
 
 function submitToWeb3Forms(payload: Record<string, string>) {
   try {
@@ -56,11 +98,15 @@ export function OrderAndWarrantySection({
   const to = CONTENT[lang].order;
   const tw = CONTENT[lang].warranty;
 
-  // Order Form State (defaults cleanly to Mysuru Branch with auto-filled city prefix)
-  const [selectedBranchId, setSelectedBranchId] = useState<OrderBranchId>('mysuru');
+  // Order Form State (branch and address start completely empty)
+  const [selectedBranchId, setSelectedBranchId] = useState<OrderBranchId | ''>('');
+  const [branchDropdownOpen, setBranchDropdownOpen] = useState(false);
+  const [branchMissingError, setBranchMissingError] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
   const [ordName, setOrdName] = useState('');
   const [ordPhone, setOrdPhone] = useState('');
-  const [ordAddress, setOrdAddress] = useState('Mysuru, ');
+  const [ordAddress, setOrdAddress] = useState('');
   const [ordQty, setOrdQty] = useState(1);
   const [ordRefCode, setOrdRefCode] = useState('');
   const [ordError, setOrdError] = useState('');
@@ -78,6 +124,7 @@ export function OrderAndWarrantySection({
   const [warSerial, setWarSerial] = useState('');
   const [warCityDate, setWarCityDate] = useState('');
   const [warError, setWarError] = useState('');
+  const [warDuplicateError, setWarDuplicateError] = useState(false);
   const [warMessage, setWarMessage] = useState<string | null>(null);
   const [warCopied, setWarCopied] = useState(false);
 
@@ -87,13 +134,39 @@ export function OrderAndWarrantySection({
     }
   }, [prefilledReferralCode]);
 
-  const selectedBranch =
-    ORDER_BRANCHES.find((b) => b.id === selectedBranchId) ?? ORDER_BRANCHES[0];
+  // Close branch dropdown when clicking outside or pressing Escape
+  useEffect(() => {
+    if (!branchDropdownOpen) return;
+
+    function handleClickOutside(event: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setBranchDropdownOpen(false);
+      }
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setBranchDropdownOpen(false);
+      }
+    }
+
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [branchDropdownOpen]);
+
+  const selectedBranch = ORDER_BRANCHES.find((b) => b.id === selectedBranchId) ?? null;
   const totalAmount = (UNIT_PRICE * ordQty).toLocaleString('en-IN');
 
   function handleSelectBranch(branchId: OrderBranchId) {
     setSelectedBranchId(branchId);
+    setBranchDropdownOpen(false);
+    setBranchMissingError(false);
     setOrdError('');
+
     const nextPrefix = BRANCH_CITY_PREFIXES[branchId];
     setOrdAddress((prev) => {
       const remainder = prev.replace(KNOWN_PREFIX_REGEX, '').trimStart();
@@ -108,10 +181,19 @@ export function OrderAndWarrantySection({
     e.preventDefault();
     const cleanPhone = ordPhone.replace(/\D/g, '');
     const trimmedAddress = ordAddress.trim();
+
+    if (!selectedBranch) {
+      setBranchMissingError(true);
+      setOrdError(to.validationErr);
+      return;
+    }
+
     if (!ordName.trim() || cleanPhone.length < 10 || !trimmedAddress) {
       setOrdError(to.validationErr);
       return;
     }
+
+    setBranchMissingError(false);
     setOrdError('');
     const refText = ordRefCode.trim() || 'Direct (None)';
     const branchDisplay = lang === 'en' ? selectedBranch.labelEn : selectedBranch.labelKn;
@@ -142,27 +224,47 @@ export function OrderAndWarrantySection({
   function handleWarrantySubmit(e: FormEvent) {
     e.preventDefault();
     const cleanPhone = warPhone.replace(/\D/g, '');
-    if (!warName.trim() || cleanPhone.length < 10 || !warSerial.trim() || !warCityDate.trim()) {
+    const normalizedSerial = warSerial.trim().toUpperCase();
+
+    if (!warName.trim() || cleanPhone.length < 10 || !normalizedSerial || !warCityDate.trim()) {
+      setWarDuplicateError(false);
       setWarError(tw.validationErr);
       return;
     }
+
+    // Check for duplicate Serial Number / Product ID in localStorage BEFORE submitting anywhere
+    const registeredMap = getRegisteredSerials();
+    if (Object.prototype.hasOwnProperty.call(registeredMap, normalizedSerial)) {
+      setWarDuplicateError(true);
+      setWarError(tw.duplicateSerialErr);
+      return;
+    }
+
+    setWarDuplicateError(false);
     setWarError('');
-    const formattedSerial = warSerial.trim().toUpperCase();
+
+    // Persist newly registered Serial Number to localStorage
+    saveRegisteredSerial({
+      serial: normalizedSerial,
+      customerName: warName.trim(),
+      purchaseDate: warCityDate.trim(),
+      registeredAt: new Date().toISOString(),
+    });
 
     // Silent background email backup via Web3Forms
     submitToWeb3Forms({
-      subject: `1-Year Warranty Registration - ${formattedSerial} - ${warName.trim()}`,
+      subject: `1-Year Warranty Registration - ${normalizedSerial} - ${warName.trim()}`,
       form_type: '1-Year Warranty Registration',
       customer_name: warName.trim(),
       mobile: cleanPhone,
       branch: 'Mysuru Head Office (+91 6363394224)',
-      serial_number: formattedSerial,
+      serial_number: normalizedSerial,
       purchase_date: warCityDate.trim(),
       warranty_terms:
         '1-Year Warranty on Controller Unit & 6-Month Warranty on Float Switches (Manufacturing defects only)',
     });
 
-    const msg = `*1-YEAR WARRANTY REGISTRATION - RUVIX*\n----------------------------------\n*Office:* Mysuru Head Office (+91 6363394224)\n*Buyer Name:* ${warName.trim()}\n*Mobile:* ${cleanPhone}\n*Serial Number:* ${formattedSerial}\n*City & Purchase Date:* ${warCityDate.trim()}\n*Terms:* 1-Year Controller Unit / 6-Month Float Switches (Manufacturing defects only)\n----------------------------------\nPlease activate my Company Warranty!`;
+    const msg = `*1-YEAR WARRANTY REGISTRATION - RUVIX*\n----------------------------------\n*Office:* Mysuru Head Office (+91 6363394224)\n*Buyer Name:* ${warName.trim()}\n*Mobile:* ${cleanPhone}\n*Serial Number:* ${normalizedSerial}\n*City & Purchase Date:* ${warCityDate.trim()}\n*Terms:* 1-Year Controller Unit / 6-Month Float Switches (Manufacturing defects only)\n----------------------------------\nPlease activate my Company Warranty!`;
     setWarMessage(msg);
     setWarCopied(false);
   }
@@ -188,56 +290,102 @@ export function OrderAndWarrantySection({
 
             {!ordPayload ? (
               <form onSubmit={handleOrderSubmit} className="space-y-4" noValidate>
-                {/* Required 4-Branch Selector */}
-                <div>
-                  <span className="block text-xs font-bold text-[#0a192f] mb-2">
-                    {to.branchLabel}
-                  </span>
-                  <div
-                    className="grid grid-cols-1 sm:grid-cols-2 gap-2.5"
-                    role="radiogroup"
-                    aria-label={to.branchLabel}
+                {/* One-Click Branch Dropdown Selector (unselected by default) */}
+                <div ref={dropdownRef} className="relative">
+                  <label
+                    id="branch-dropdown-label"
+                    className="block text-xs font-bold text-[#0a192f] mb-1.5"
                   >
-                    {ORDER_BRANCHES.map((branch) => {
-                      const active = selectedBranchId === branch.id;
-                      return (
-                        <button
-                          key={branch.id}
-                          type="button"
-                          role="radio"
-                          aria-checked={active}
-                          onClick={() => handleSelectBranch(branch.id)}
-                          className={`text-left px-3.5 py-2.5 rounded-xl border transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0a192f] ${
-                            active
-                              ? 'bg-[#0a192f] border-[#d4af37] text-white shadow-sm'
-                              : 'bg-[#fdfbf7] border-slate-300 text-[#0a192f] hover:border-[#d4af37]'
-                          }`}
-                        >
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="text-xs sm:text-sm font-bold leading-snug">
-                              {lang === 'en' ? branch.labelEn : branch.labelKn}
-                            </span>
-                            <MapPin
-                              className={`w-3.5 h-3.5 shrink-0 ${
-                                active ? 'text-[#d4af37]' : 'text-slate-400'
-                              }`}
-                            />
-                          </div>
-                          <p
-                            className={`text-[11px] font-mono mt-0.5 tabular-nums ${
-                              active ? 'text-[#f3e5ab]' : 'text-slate-500'
+                    {to.branchLabel}
+                  </label>
+
+                  <button
+                    type="button"
+                    aria-haspopup="listbox"
+                    aria-expanded={branchDropdownOpen}
+                    aria-labelledby="branch-dropdown-label"
+                    onClick={() => setBranchDropdownOpen((open) => !open)}
+                    className={`w-full px-3.5 py-2.5 rounded-xl border text-left flex items-center justify-between gap-3 transition-colors cursor-pointer focus:outline-none focus:ring-2 ${
+                      branchMissingError
+                        ? 'border-red-500 bg-red-50/40 focus:border-red-600 focus:ring-red-500/20'
+                        : selectedBranch
+                          ? 'border-[#0a192f] bg-[#fdfbf7] focus:ring-[#0a192f]/15'
+                          : 'border-slate-300 bg-white hover:border-[#0a192f]/60 focus:border-[#0a192f] focus:ring-[#0a192f]/15'
+                    }`}
+                  >
+                    {selectedBranch ? (
+                      <span className="flex items-center gap-2 min-w-0">
+                        <MapPin className="w-4 h-4 text-[#b45309] shrink-0" />
+                        <span className="text-sm font-bold text-[#0a192f] truncate">
+                          {lang === 'en' ? selectedBranch.labelEn : selectedBranch.labelKn}
+                        </span>
+                        <span className="text-xs font-mono text-slate-500 tabular-nums shrink-0">
+                          ({selectedBranch.phoneIntl})
+                        </span>
+                      </span>
+                    ) : (
+                      <span className="text-sm text-slate-400">
+                        {to.branchPlaceholder}
+                      </span>
+                    )}
+                    <ChevronDown
+                      className={`w-4 h-4 text-slate-500 shrink-0 transition-transform duration-150 ${
+                        branchDropdownOpen ? 'rotate-180 text-[#0a192f]' : ''
+                      }`}
+                    />
+                  </button>
+
+                  {branchDropdownOpen && (
+                    <div
+                      role="listbox"
+                      aria-labelledby="branch-dropdown-label"
+                      className="absolute left-0 right-0 mt-1.5 z-30 bg-white border border-[#e6d5b8] rounded-xl shadow-lg overflow-hidden divide-y divide-slate-100"
+                    >
+                      {ORDER_BRANCHES.map((branch) => {
+                        const isSelected = selectedBranchId === branch.id;
+                        return (
+                          <button
+                            key={branch.id}
+                            type="button"
+                            role="option"
+                            aria-selected={isSelected}
+                            onClick={() => handleSelectBranch(branch.id)}
+                            className={`w-full px-4 py-3 text-left flex items-center justify-between gap-3 transition-colors cursor-pointer ${
+                              isSelected
+                                ? 'bg-[#0a192f] text-white'
+                                : 'bg-white text-[#0a192f] hover:bg-[#fdfbf7]'
                             }`}
                           >
-                            {branch.phoneIntl}
-                          </p>
-                        </button>
-                      );
-                    })}
-                  </div>
+                            <div className="min-w-0">
+                              <p className="text-sm font-bold truncate">
+                                {lang === 'en' ? branch.labelEn : branch.labelKn}
+                              </p>
+                              <p
+                                className={`text-xs mt-0.5 ${
+                                  isSelected ? 'text-[#f3e5ab]' : 'text-slate-500'
+                                }`}
+                              >
+                                {lang === 'en' ? branch.deskEn : branch.deskKn}
+                              </p>
+                            </div>
+                            <span
+                              className={`text-xs font-mono font-semibold tabular-nums shrink-0 ${
+                                isSelected ? 'text-[#d4af37]' : 'text-slate-600'
+                              }`}
+                            >
+                              {branch.phoneIntl}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+
                   {selectedBranch && (
-                    <p className="text-xs text-[#059669] font-semibold mt-2 tabular-nums">
+                    <p className="text-xs text-[#059669] font-semibold mt-1.5 tabular-nums">
                       {to.branchRoutingNote}{' '}
-                      {lang === 'en' ? selectedBranch.deskEn : selectedBranch.deskKn} ({selectedBranch.phoneIntl})
+                      {lang === 'en' ? selectedBranch.deskEn : selectedBranch.deskKn} (
+                      {selectedBranch.phoneIntl})
                     </p>
                   )}
                 </div>
@@ -340,7 +488,10 @@ export function OrderAndWarrantySection({
                 </div>
 
                 {ordError && (
-                  <p role="alert" className="text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+                  <p
+                    role="alert"
+                    className="text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2"
+                  >
                     {ordError}
                   </p>
                 )}
@@ -399,7 +550,10 @@ export function OrderAndWarrantySection({
         </div>
 
         {/* 1-Year Product Warranty Registration Form (Strictly Mysuru Head Office +91 6363394224) */}
-        <div id="warranty" className="bg-white border border-[#e6d5b8] rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+        <div
+          id="warranty"
+          className="bg-white border border-[#e6d5b8] rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col justify-between"
+        >
           <div>
             <p className="text-xs font-bold tracking-wide text-[#059669] mb-1">
               {tw.kicker}
@@ -448,21 +602,40 @@ export function OrderAndWarrantySection({
                 </div>
 
                 <div>
-                  <label htmlFor="war-serial" className="block text-xs font-bold text-[#0a192f] mb-1.5">
+                  <label
+                    htmlFor="war-serial"
+                    className={`block text-xs font-bold mb-1.5 ${
+                      warDuplicateError ? 'text-red-700' : 'text-[#0a192f]'
+                    }`}
+                  >
                     {tw.serialLabel}
                   </label>
                   <input
                     id="war-serial"
                     type="text"
+                    aria-invalid={warDuplicateError}
                     value={warSerial}
-                    onChange={(e) => setWarSerial(e.target.value.toUpperCase())}
+                    onChange={(e) => {
+                      setWarSerial(e.target.value.toUpperCase());
+                      if (warDuplicateError) {
+                        setWarDuplicateError(false);
+                        setWarError('');
+                      }
+                    }}
                     placeholder={tw.serialPlaceholder}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0a192f] focus:ring-2 focus:ring-[#0a192f]/15"
+                    className={`w-full px-3.5 py-2.5 rounded-xl border text-sm font-mono text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 transition-colors ${
+                      warDuplicateError
+                        ? 'border-red-500 bg-red-50/50 focus:border-red-600 focus:ring-red-500/20'
+                        : 'border-slate-300 focus:border-[#0a192f] focus:ring-[#0a192f]/15'
+                    }`}
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="war-city-date" className="block text-xs font-bold text-[#0a192f] mb-1.5">
+                  <label
+                    htmlFor="war-city-date"
+                    className="block text-xs font-bold text-[#0a192f] mb-1.5"
+                  >
                     {tw.cityDateLabel}
                   </label>
                   <input
@@ -476,9 +649,17 @@ export function OrderAndWarrantySection({
                 </div>
 
                 {warError && (
-                  <p role="alert" className="text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
-                    {warError}
-                  </p>
+                  <div
+                    role="alert"
+                    className={`flex items-start gap-2.5 text-xs font-semibold rounded-xl px-3.5 py-3 border ${
+                      warDuplicateError
+                        ? 'text-red-900 bg-red-50 border-red-400'
+                        : 'text-red-700 bg-red-50 border-red-200'
+                    }`}
+                  >
+                    <AlertTriangle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+                    <p className="leading-relaxed">{warError}</p>
+                  </div>
                 )}
 
                 <button

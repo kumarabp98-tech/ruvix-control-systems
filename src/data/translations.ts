@@ -317,6 +317,7 @@ export const CONTENT = {
       kicker: 'Direct Factory Dispatch',
       title: 'Order RUVIX Controller (₹5,605)',
       branchLabel: 'Select Nearest Branch / City *',
+      branchPlaceholder: 'Select Nearest Branch / City...',
       branchRoutingNote: 'WhatsApp dispatch routed to:',
       nameLabel: 'Customer Name *',
       namePlaceholder: 'Enter your full name',
@@ -354,6 +355,8 @@ export const CONTENT = {
       cityDatePlaceholder: 'e.g. Mysuru - 14/12/2026',
       submitBtn: 'Activate 1-Year Warranty Now',
       validationErr: 'Please complete all four warranty registration fields.',
+      duplicateSerialErr:
+        'Already Registered! This Serial Number / Product ID has already been registered for warranty. Duplicate registration is not allowed.',
       readyTitle: 'Warranty Activation Ready (Mysuru Head Office)',
       readySub: 'Send this verified serial registration via WhatsApp to +91 6363394224 to activate your coverage:',
       sendWaBtn: 'Send Activation on WhatsApp',
@@ -598,6 +601,7 @@ export const CONTENT = {
       kicker: 'ನೇರ ಕಂಪನಿ ಆರ್ಡರ್',
       title: 'ರುವಿಕ್ಸ್ ಕಂಟ್ರೋಲರ್ ಆರ್ಡರ್ ಮಾಡಿ (₹5,605)',
       branchLabel: 'ನಿಮ್ಮ ಸಮೀಪದ ಶಾಖೆ / ನಗರ ಆಯ್ಕೆಮಾಡಿ *',
+      branchPlaceholder: 'ಸಮೀಪದ ಶಾಖೆ / ನಗರ ಆಯ್ಕೆಮಾಡಿ...',
       branchRoutingNote: 'WhatsApp ಆರ್ಡರ್ ತಲುಪುವ ಶಾಖೆ:',
       nameLabel: 'ಗ್ರಾಹಕರ ಹೆಸರು *',
       namePlaceholder: 'ನಿಮ್ಮ ಹೆಸರು ನಮೂದಿಸಿ',
@@ -635,6 +639,8 @@ export const CONTENT = {
       cityDatePlaceholder: 'ಉದಾ: ಮೈಸೂರು - 14/12/2026',
       submitBtn: '1 ವರ್ಷದ ವಾರಂಟಿ ಆಕ್ಟಿವೇಟ್ ಮಾಡಿ',
       validationErr: 'ದಯವಿಟ್ಟು ವಾರಂಟಿಯ ಎಲ್ಲಾ ವಿವರಗಳನ್ನು ಭರ್ತಿ ಮಾಡಿ.',
+      duplicateSerialErr:
+        'ಈಗಾಗಲೇ ನೋಂದಾಯಿಸಲಾಗಿದೆ! ಈ ಸೀರಿಯಲ್ ನಂಬರ್ / ಪ್ರಾಡಕ್ಟ್ ID ಈಗಾಗಲೇ ವಾರಂಟಿಗಾಗಿ ನೋಂದಾಯಿಸಲ್ಪಟ್ಟಿದೆ. ಮತ್ತೊಮ್ಮೆ ನೋಂದಣಿಗೆ ಅನುಮತಿ ಇಲ್ಲ.',
       readyTitle: 'ವಾರಂಟಿ ಆಕ್ಟಿವೇಷನ್ ಸಿದ್ಧವಾಗಿದೆ (ಮೈಸೂರು ಮುಖ್ಯ ಕಚೇರಿ)',
       readySub: 'ವಾರಂಟಿ ಆಕ್ಟಿವೇಟ್ ಮಾಡಲು +91 6363394224 ಗೆ WhatsApp ಮೂಲಕ ಕಳುಹಿಸಿ:',
       sendWaBtn: 'WhatsApp ಮೂಲಕ ವಾರಂಟಿ ಕಳುಹಿಸಿ',

@@ -40,6 +40,57 @@ export const BRANCHES = [
   },
 ] as const;
 
+export type OrderBranchId = 'mysuru' | 'bengaluru' | 'hassan' | 'other';
+
+export interface OrderBranchOption {
+  id: OrderBranchId;
+  labelEn: string;
+  labelKn: string;
+  waNumber: string;
+  phoneIntl: string;
+  deskEn: string;
+  deskKn: string;
+}
+
+export const ORDER_BRANCHES: readonly OrderBranchOption[] = [
+  {
+    id: 'mysuru',
+    labelEn: 'Mysuru Branch',
+    labelKn: 'ಮೈಸೂರು ಶಾಖೆ',
+    waNumber: '916363394224',
+    phoneIntl: '+91 6363394224',
+    deskEn: 'Mysuru Head Office & Mfg',
+    deskKn: 'ಮೈಸೂರು ಮುಖ್ಯ ಕಚೇರಿ',
+  },
+  {
+    id: 'bengaluru',
+    labelEn: 'Bengaluru Branch',
+    labelKn: 'ಬೆಂಗಳೂರು ಶಾಖೆ',
+    waNumber: '918884044448',
+    phoneIntl: '+91 8884044448',
+    deskEn: 'Bengaluru Sales & Service',
+    deskKn: 'ಬೆಂಗಳೂರು ಸೇಲ್ಸ್ & ಸರ್ವಿಸ್',
+  },
+  {
+    id: 'hassan',
+    labelEn: 'Hassan Branch',
+    labelKn: 'ಹಾಸನ ಶಾಖೆ',
+    waNumber: '919008201036',
+    phoneIntl: '+91 9008201036',
+    deskEn: 'Hassan Sales & Service',
+    deskKn: 'ಹಾಸನ ಸೇಲ್ಸ್ & ಸರ್ವಿಸ್',
+  },
+  {
+    id: 'other',
+    labelEn: 'Other City (Karnataka)',
+    labelKn: 'ಇತರೆ ನಗರ (ಕರ್ನಾಟಕ)',
+    waNumber: '916363394224',
+    phoneIntl: '+91 6363394224',
+    deskEn: 'Mysuru Central Dispatch',
+    deskKn: 'ಮೈಸೂರು ಕೇಂದ್ರ ಡೆಲಿವರಿ ಡೆಸ್ಕ್',
+  },
+] as const;
+
 export const CONTENT = {
   en: {
     topOrigin: 'Proudly Engineered in Karnataka: Mysuru · Hassan · Bengaluru',
@@ -47,7 +98,8 @@ export const CONTENT = {
     nav: {
       box: 'Kit & Quality',
       demo: 'Live Demo',
-      refer: 'Refer & Earn',
+      reviews: 'Reviews',
+      wiringFaq: 'Wiring & FAQ',
       warranty: 'Warranty',
       orderCta: 'Order Now',
     },
@@ -67,7 +119,7 @@ export const CONTENT = {
       { label: 'Surge Handling', value: '25–30A Industrial Contactor' },
       { label: 'Protection Rating', value: 'IP65 Waterproof Box' },
       { label: 'Sensor Safety', value: 'Low-Voltage DC (Zero AC)' },
-      { label: 'Warranty Cover', value: '1-Year Replacement' },
+      { label: 'Warranty Cover', value: '1-Yr Unit / 6-Mo Floats' },
     ],
     boxSection: {
       kicker: 'Complete Ready-to-Install Kit',
@@ -150,6 +202,99 @@ export const CONTENT = {
         },
       ],
     },
+    reviews: {
+      kicker: 'Verified Customer Reviews',
+      title: 'Trusted Across Karnataka — 5.0 ★★★★★ Rating',
+      subtitle: 'Real installations across independent homes, duplex houses, and apartments in Karnataka.',
+      summaryMeta: '5.0 out of 5 · Verified Buyers Across Mysuru, Bengaluru, Hassan, Mandya & Tumakuru',
+      verifiedLabel: 'Verified Buyer',
+      items: [
+        {
+          name: 'Manjunath S.',
+          city: 'Mysuru',
+          pumpContext: '1.5 HP Openwell Sump Pump',
+          quote:
+            'Two cheap circuit-board controllers burnt out in my house within a year. After installing RUVIX, the heavy contactor handles our 1.5 HP motor smoothly every day with zero overflow.',
+        },
+        {
+          name: 'Kavitha Rao',
+          city: 'Bengaluru',
+          pumpContext: '1 HP Monoblock + Sump',
+          quote:
+            'During irregular Cauvery supply days, dry-run protection automatically cuts off the pump when the sump runs low. We can check tank and sump status from inside the utility area using the clear blue and green LEDs.',
+        },
+        {
+          name: 'Pradeep Gowda',
+          city: 'Hassan',
+          pumpContext: '1 HP Submersible Pump',
+          quote:
+            'Our local electrician finished the installation in 20 minutes using the printed wiring guide. Knowing that only safe low-voltage DC goes to the float switches gives complete peace of mind for my family.',
+        },
+        {
+          name: 'Raghavendra K.',
+          city: 'Mandya',
+          pumpContext: '1.5 HP Borewell-to-Tank',
+          quote:
+            'Build quality feels truly industrial, not lightweight plastic. The 15A Manual Bypass toggle switch is very handy whenever I need direct water for washing the courtyard or garden.',
+        },
+        {
+          name: 'Suma Bhat',
+          city: 'Tumakuru',
+          pumpContext: '1 HP Overhead + Sump Setup',
+          quote:
+            'Mounted right outside near our sump in an IP65 box — rain and humidity have not affected it at all. Our terrace water wastage stopped completely from day one and delivery was super fast.',
+        },
+      ],
+    },
+    wiringFaq: {
+      kicker: 'Simple Installation & Answers',
+      title: '3-Step Wiring Overview & Frequently Asked Questions',
+      wiringHeading: 'Simple 3-Step Wiring & Installation Guide',
+      wiringSub: 'Any local electrician can mount and wire the RUVIX panel in under 25 minutes using the color-coded terminal strip.',
+      diagramLabels: {
+        panelTitle: 'RUVIX IP65 PANEL',
+        powerIn: '230V AC Mains',
+        motorOut: '1.5 HP Motor',
+        tankFloat: 'Tank Float (3m DC)',
+        sumpFloat: 'Sump Float (5m DC)',
+      },
+      steps: [
+        {
+          num: '01.',
+          title: 'Power Input (230V AC Supply)',
+          desc: 'Connect single-phase domestic mains Live (L) and Neutral (N) wires directly to the marked AC Power Input terminals inside the enclosure.',
+        },
+        {
+          num: '02.',
+          title: 'Motor Output (Up to 1.5 HP)',
+          desc: 'Connect your pump motor supply wires to the heavy-duty industrial contactor Output terminals (supports single-phase pumps up to 1.5 HP / 25–30A surge).',
+        },
+        {
+          num: '03.',
+          title: 'Tank & Sump Float Switches',
+          desc: 'Install the 3m float switch in the overhead tank and the 5m float switch in the underground sump, then wire them to the isolated low-voltage DC sensor terminals.',
+        },
+      ],
+      faqHeading: 'Frequently Asked Questions',
+      faqs: [
+        {
+          q: 'Does RUVIX auto-resume after a power cut?',
+          a: 'Yes. Because RUVIX uses an industrial electromechanical relay and contactor design rather than a fragile microcontroller that hangs, it automatically reads both float switch levels and resumes safe Auto operation the moment electricity returns.',
+        },
+        {
+          q: 'Is there any electric shock risk in the overhead tank or sump?',
+          a: 'Zero risk. No 230V AC mains electricity ever enters your water tanks. The sealed float switches operate exclusively on an isolated, shock-proof low-voltage DC circuit powered by a regulated Mean Well supply.',
+        },
+        {
+          q: 'Is it compatible with borewell and monoblock pumps up to 1.5 HP?',
+          a: 'Yes. It supports single-phase monoblock, openwell, centrifugal, and single-phase borewell/submersible pumps up to 1.5 HP. Its 25–30A industrial power contactor comfortably handles high starting current surges.',
+        },
+        {
+          q: 'How does the Manual Bypass mode work?',
+          a: 'Simply flip the heavy-duty 15A front toggle switch to Manual Bypass whenever you want to run the pump manually (for garden watering, car washing, or emergency filling). Flip it to Off to shut down power, or back to Auto for hands-free control.',
+        },
+      ],
+    },
     refer: {
       kicker: 'RUVIX Referral Rewards',
       title: 'Refer a Friend & Get ₹150 Gift Voucher!',
@@ -171,6 +316,8 @@ export const CONTENT = {
     order: {
       kicker: 'Direct Factory Dispatch',
       title: 'Order RUVIX Controller (₹5,605)',
+      branchLabel: 'Select Nearest Branch / City *',
+      branchRoutingNote: 'WhatsApp dispatch routed to:',
       nameLabel: 'Customer Name *',
       namePlaceholder: 'Enter your full name',
       phoneLabel: 'Mobile Number *',
@@ -182,18 +329,21 @@ export const CONTENT = {
       refPlaceholder: 'e.g. RUVIX-RAJ-3210',
       totalLabel: 'All-Inclusive Total',
       freeDelivery: 'Free Delivery Across Karnataka',
-      submitBtn: 'Prepare Order for WhatsApp',
-      validationErr: 'Please fill in your name, 10-digit mobile number, and complete delivery address.',
+      submitBtn: 'Confirm Order on WhatsApp',
+      validationErr: 'Please select your nearest branch and fill in your name, 10-digit mobile number, and delivery address.',
       readyTitle: 'Order Ready to Confirm on WhatsApp',
-      readySub: 'Click below to send your pre-filled order directly to our Mysuru dispatch desk:',
+      readySubPrefix: 'Click below to send your pre-filled order directly to',
       sendWaBtn: 'Open WhatsApp & Confirm Order',
       copyMsgBtn: 'Copy Order Details',
       copiedMsg: 'Copied',
       editBtn: 'Edit Details',
     },
     warranty: {
-      kicker: 'Instant Digital Activation',
+      kicker: 'Instant Digital Activation · Mysuru Head Office',
       title: 'Register 1-Year Product Warranty',
+      coverageNote:
+        '1-Year Warranty on Controller Unit & 6-Month Warranty on Float Switches (Manufacturing defects only).',
+      routingNote: 'All warranty registrations are verified directly by Mysuru Head Office (+91 6363394224).',
       nameLabel: 'Buyer Full Name *',
       namePlaceholder: 'Enter buyer name',
       phoneLabel: 'Mobile Number *',
@@ -204,12 +354,16 @@ export const CONTENT = {
       cityDatePlaceholder: 'e.g. Mysuru - 14/12/2026',
       submitBtn: 'Activate 1-Year Warranty Now',
       validationErr: 'Please complete all four warranty registration fields.',
-      readyTitle: 'Warranty Activation Ready',
-      readySub: 'Send this verified serial registration via WhatsApp to activate your 1-year coverage:',
+      readyTitle: 'Warranty Activation Ready (Mysuru Head Office)',
+      readySub: 'Send this verified serial registration via WhatsApp to +91 6363394224 to activate your coverage:',
       sendWaBtn: 'Send Activation on WhatsApp',
       copyMsgBtn: 'Copy Registration',
       copiedMsg: 'Copied',
       editBtn: 'Edit Details',
+    },
+    floatingWa: {
+      label: 'Need Help? Chat with Us',
+      prefillText: 'Hello RUVIX Control Systems! I need help regarding the RUVIX Smart Automatic Water Level Controller.',
     },
     footer: {
       desc: 'Precision in Every Drop, Trust in Every Control. Industrial-grade water level automation built for Indian homes & apartments.',
@@ -225,7 +379,8 @@ export const CONTENT = {
     nav: {
       box: 'ಬಾಕ್ಸ್ & ಕ್ವಾಲಿಟಿ',
       demo: 'ಲೈವ್ ಡೆಮೊ',
-      refer: 'ರೆಫರ್ & ಗಳಿಸಿ',
+      reviews: 'ವಿಮರ್ಶೆಗಳು',
+      wiringFaq: 'ವೈರಿಂಗ್ & FAQ',
       warranty: 'ವಾರಂಟಿ',
       orderCta: 'ಈಗಲೇ ಆರ್ಡರ್ ಮಾಡಿ',
     },
@@ -245,7 +400,7 @@ export const CONTENT = {
       { label: 'ಸರ್ಜ್ ತಡೆದುಕೊಳ್ಳುವಿಕೆ', value: '25–30A ಇಂಡಸ್ಟ್ರಿಯಲ್ ಕಾಂಟ್ಯಾಕ್ಟರ್' },
       { label: 'ರಕ್ಷಣಾ ದರ್ಜೆ', value: 'IP65 ವಾಟರ್‌ಪ್ರೂಫ್ ಬಾಕ್ಸ್' },
       { label: 'ಸೆನ್ಸರ್ ಸುರಕ್ಷತೆ', value: 'ಲೋ-ವೋಲ್ಟೇಜ್ DC (AC ಶೂನ್ಯ)' },
-      { label: 'ವಾರಂಟಿ ಕವರ್', value: '1 ವರ್ಷದ ರಿಪ್ಲೇಸ್‌ಮೆಂಟ್' },
+      { label: 'ವಾರಂಟಿ ಕವರ್', value: '1 ವರ್ಷ ಯೂನಿಟ್ / 6 ತಿಂಗಳು ಫ್ಲೋಟ್' },
     ],
     boxSection: {
       kicker: 'ಅಳವಡಿಕೆಗೆ ಸಿದ್ಧವಿರುವ ಸಂಪೂರ್ಣ ಪ್ಯಾಕೇಜ್',
@@ -328,6 +483,99 @@ export const CONTENT = {
         },
       ],
     },
+    reviews: {
+      kicker: 'ದೃಢೀಕೃತ ಗ್ರಾಹಕರ ವಿಮರ್ಶೆಗಳು',
+      title: 'ಕರ್ನಾಟಕದಾದ್ಯಂತ ಗ್ರಾಹಕರ ವಿಶ್ವಾಸ — 5.0 ★★★★★ ರೇಟಿಂಗ್',
+      subtitle: 'ಕರ್ನಾಟಕದ ಮನೆಗಳು, ಡ್ಯೂಪ್ಲೆಕ್ಸ್ ಮನೆಗಳು ಮತ್ತು ಅಪಾರ್ಟ್‌ಮೆಂಟ್‌ಗಳಲ್ಲಿ ಯಶಸ್ವಿಯಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತಿದೆ.',
+      summaryMeta: '5ಕ್ಕೆ 5.0 ರೇಟಿಂಗ್ · ಮೈಸೂರು, ಬೆಂಗಳೂರು, ಹಾಸನ, ಮಂಡ್ಯ & ತುಮಕೂರು ಗ್ರಾಹಕರು',
+      verifiedLabel: 'ದೃಢೀಕೃತ ಖರೀದಿದಾರರು',
+      items: [
+        {
+          name: 'ಮಂಜುನಾಥ್ ಎಸ್.',
+          city: 'ಮೈಸೂರು',
+          pumpContext: '1.5 HP ಓಪನ್‌ವೆಲ್ ಸಂಪ್ ಪಂಪ್',
+          quote:
+            'ನಮ್ಮ ಮನೆಯಲ್ಲಿ ಎರಡು ಕಡಿಮೆ ಬೆಲೆಯ ಸರ್ಕ್ಯೂಟ್ ಬೋರ್ಡ್ ಕಂಟ್ರೋಲರ್‌ಗಳು ಒಂದೇ ವರ್ಷದಲ್ಲಿ ಸುಟ್ಟುಹೋಗಿದ್ದವು. ರುವಿಕ್ಸ್ ಹಾಕಿಸಿದ ಮೇಲೆ ಹೆವಿ ಕಾಂಟ್ಯಾಕ್ಟರ್ 1.5 HP ಮೋಟರ್ ಅನ್ನು ದಿನವೂ ಸುಗಮವಾಗಿ ನಡೆಸುತ್ತಿದೆ, ಒಂದು ಹನಿ ನೀರೂ ವ್ಯರ್ಥವಾಗುತ್ತಿಲ್ಲ.',
+        },
+        {
+          name: 'ಕವಿತಾ ರಾವ್',
+          city: 'ಬೆಂಗಳೂರು',
+          pumpContext: '1 HP ಮೋನೋಬ್ಲಾಕ್ + ಸಂಪ್',
+          quote:
+            'ಕಾವೇರಿ ನೀರು ಬರದ ದಿನಗಳಲ್ಲಿ ಸಂಪ್ ಖಾಲಿಯಾದ ತಕ್ಷಣ ಡ್ರೈ-ರನ್ ರಕ್ಷಣೆ ಮೋಟರ್ ಆಫ್ ಮಾಡುತ್ತದೆ. ನೀಲಿ ಮತ್ತು ಹಸಿರು LED ಲೈಟ್‌ಗಳಿಂದ ಮನೆಯೊಳಗಿನಿಂದಲೇ ಟ್ಯಾಂಕ್ ಮತ್ತು ಸಂಪ್ ಸ್ಥಿತಿ ಸುಲಭವಾಗಿ ತಿಳಿಯುತ್ತದೆ.',
+        },
+        {
+          name: 'ಪ್ರದೀಪ್ ಗೌಡ',
+          city: 'ಹಾಸನ',
+          pumpContext: '1 HP ಸಬ್‌ಮರ್ಸಿಬಲ್ ಪಂಪ್',
+          quote:
+            'ಬಾಕ್ಸ್ ಜೊತೆ ಬಂದ ವೈರಿಂಗ್ ಗೈಡ್ ನೋಡಿ ನಮ್ಮ ಸ್ಥಳೀಯ ಎಲೆಕ್ಟ್ರಿಷಿಯನ್ ಕೇವಲ 20 ನಿಮಿಷದಲ್ಲಿ ಅಳವಡಿಸಿದರು. ಟ್ಯಾಂಕ್‌ಗೆ ಸುರಕ್ಷಿತ ಲೋ-ವೋಲ್ಟೇಜ್ DC ಮಾತ್ರ ಹೋಗುವುದರಿಂದ ಕುಟುಂಬಕ್ಕೆ ಸಂಪೂರ್ಣ ನೆಮ್ಮದಿ ಇದೆ.',
+        },
+        {
+          name: 'ರಾಘವೇಂದ್ರ ಕೆ.',
+          city: 'ಮಂಡ್ಯ',
+          pumpContext: '1.5 HP ಬೋರ್‌ವೆಲ್-ಟು-ಟ್ಯಾಂಕ್',
+          quote:
+            'ಇದರ ಬಾಳಿಕೆ ನಿಜವಾಗಲೂ ಇಂಡಸ್ಟ್ರಿಯಲ್ ದರ್ಜೆಯದ್ದಾಗಿದೆ. ಗಾರ್ಡನ್ ಅಥವಾ ಅಂಗಳ ತೊಳೆಯುವಾಗ 15A ಮ್ಯಾನುವಲ್ ಬೈಪಾಸ್ ಸ್ವಿಚ್ ತುಂಬಾ ಉಪಯುಕ್ತವಾಗಿದೆ, ಕೆಲಸ ಮುಗಿದ ಮೇಲೆ ಮತ್ತೆ ಆಟೋ ಮೋಡ್‌ಗೆ ಹಾಕಬಹುದು.',
+        },
+        {
+          name: 'ಸುಮಾ ಭಟ್',
+          city: 'ತುಮಕೂರು',
+          pumpContext: '1 HP ಓವರ್‌ಹೆಡ್ + ಸಂಪ್ ಸೆಟಪ್',
+          quote:
+            'ಸಂಪ್ ಪಕ್ಕದ ಹೊರಗೋಡೆಯಲ್ಲಿ IP65 ವಾಟರ್‌ಪ್ರೂಫ್ ಬಾಕ್ಸ್ ಅಳವಡಿಸಿದ್ದೇವೆ — ಮಳೆ ಮತ್ತು ತೇವಾಂಶದಿಂದ ಯಾವುದೇ ತೊಂದರೆಯಾಗಿಲ್ಲ. ಮೊದಲ ದಿನದಿಂದಲೇ ಟೆರೇಸ್ ಓವರ್‌ಫ್ಲೋ ನಿಂತಿದೆ ಮತ್ತು ಡೆಲಿವರಿ ಕೂಡ ವೇಗವಾಗಿತ್ತು.',
+        },
+      ],
+    },
+    wiringFaq: {
+      kicker: 'ಸುಲಭ ಅಳವಡಿಕೆ & ಪ್ರಶ್ನೋತ್ತರ',
+      title: '3 ಹಂತಗಳ ಸರಳ ವೈರಿಂಗ್ ಗೈಡ್ & ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಗಳು',
+      wiringHeading: '3 ಹಂತಗಳ ಸರಳ ವೈರಿಂಗ್ & ಇನ್‌ಸ್ಟಾಲೇಷನ್',
+      wiringSub: 'ಯಾವುದೇ ಸ್ಥಳೀಯ ಎಲೆಕ್ಟ್ರಿಷಿಯನ್ ಕಲರ್-ಕೋಡೆಡ್ ಟರ್ಮಿನಲ್ ಮೂಲಕ 25 ನಿಮಿಷದಲ್ಲಿ ಸುಲಭವಾಗಿ ಅಳವಡಿಸಬಹುದು.',
+      diagramLabels: {
+        panelTitle: 'ರುವಿಕ್ಸ್ IP65 ಪ್ಯಾನೆಲ್',
+        powerIn: '230V AC ಪವರ್',
+        motorOut: '1.5 HP ಮೋಟರ್',
+        tankFloat: 'ಟ್ಯಾಂಕ್ ಫ್ಲೋಟ್ (3m DC)',
+        sumpFloat: 'ಸಂಪ್ ಫ್ಲೋಟ್ (5m DC)',
+      },
+      steps: [
+        {
+          num: '01.',
+          title: 'ಪವರ್ ಇನ್‌ಪುಟ್ (230V AC ಸಪ್ಲೈ)',
+          desc: 'ಮನೆಯ ಸಿಂಗಲ್-ಫೇಸ್ ಲೈವ್ (L) ಮತ್ತು ನ್ಯೂಟ್ರಲ್ (N) ವೈರ್‌ಗಳನ್ನು ಪ್ಯಾನೆಲ್ ಒಳಗೆ ಗುರುತಿಸಿರುವ AC ಪವರ್ ಇನ್‌ಪುಟ್ ಟರ್ಮಿನಲ್‌ಗೆ ಜೋಡಿಸಿ.',
+        },
+        {
+          num: '02.',
+          title: 'ಮೋಟರ್ ಔಟ್‌ಪುಟ್ (1.5 HP ವರೆಗೆ)',
+          desc: 'ನಿಮ್ಮ ಪಂಪ್ ಮೋಟರ್ ವೈರ್‌ಗಳನ್ನು ಹೆವಿ-ಡ್ಯೂಟಿ ಇಂಡಸ್ಟ್ರಿಯಲ್ ಕಾಂಟ್ಯಾಕ್ಟರ್ ಔಟ್‌ಪುಟ್ ಟರ್ಮಿನಲ್‌ಗೆ ಜೋಡಿಸಿ (1.5 HP ವರೆಗಿನ ಸಿಂಗಲ್-ಫೇಸ್ ಪಂಪ್‌ಗಳಿಗೆ ಸೂಕ್ತ).',
+        },
+        {
+          num: '03.',
+          title: 'ಟ್ಯಾಂಕ್ & ಸಂಪ್ ಫ್ಲೋಟ್ ಸ್ವಿಚ್‌ಗಳು',
+          desc: '3m ಫ್ಲೋಟ್ ಸ್ವಿಚ್ ಅನ್ನು ಓವರ್‌ಹೆಡ್ ಟ್ಯಾಂಕ್‌ನಲ್ಲಿ ಮತ್ತು 5m ಫ್ಲೋಟ್ ಸ್ವಿಚ್ ಅನ್ನು ಸಂಪ್‌ನಲ್ಲಿ ಇಳಿಸಿ, ಅವುಗಳ ವೈರ್‌ಗಳನ್ನು ಸುರಕ್ಷಿತ ಲೋ-ವೋಲ್ಟೇಜ್ DC ಸೆನ್ಸರ್ ಟರ್ಮಿನಲ್‌ಗೆ ಜೋಡಿಸಿ.',
+        },
+      ],
+      faqHeading: 'ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಗಳು (FAQ)',
+      faqs: [
+        {
+          q: 'ಕರೆಂಟ್ ಹೋಗಿ ಮತ್ತೆ ಬಂದಾಗ ರುವಿಕ್ಸ್ ತಾನಾಗಿಯೇ ಕೆಲಸ ಮುಂದುವರಿಸುತ್ತದೆಯೇ?',
+          a: 'ಹೌದು. ರುವಿಕ್ಸ್‌ನಲ್ಲಿ ಹ್ಯಾಂಗ್ ಆಗುವ ಸಾಧಾರಣ ಮೈಕ್ರೋಕಂಟ್ರೋಲರ್ ಬದಲಾಗಿ ಇಂಡಸ್ಟ್ರಿಯಲ್ ರಿಲೇ ಮತ್ತು ಕಾಂಟ್ಯಾಕ್ಟರ್ ಬಳಸಿರುವುದರಿಂದ, ಕರೆಂಟ್ ಬಂದ ತಕ್ಷಣ ಎರಡೂ ಟ್ಯಾಂಕ್ ನೀರಿನ ಮಟ್ಟ ಪರಿಶೀಲಿಸಿ ತಾನಾಗಿಯೇ ಆಟೋ ಮೋಡ್‌ನಲ್ಲಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ.',
+        },
+        {
+          q: 'ನೀರಿನ ಟ್ಯಾಂಕ್ ಅಥವಾ ಸಂಪ್‌ನಲ್ಲಿ ಶಾಕ್ ಹೊಡೆಯುವ ಭಯ ಇದೆಯೇ?',
+          a: 'ಖಂಡಿತ ಇಲ್ಲ — 100% ಶಾಕ್-ಪ್ರೂಫ್. ಟ್ಯಾಂಕ್ ಅಥವಾ ಸಂಪ್‌ಗೆ ಯಾವುದೇ 230V AC ಕರೆಂಟ್ ಹೋಗುವುದಿಲ್ಲ. ಸೀಲ್ಡ್ ಫ್ಲೋಟ್ ಸ್ವಿಚ್‌ಗಳು ಮೀನ್ ವೆಲ್ ಪವರ್ ಸಪ್ಲೈನ ಸುರಕ್ಷಿತ ಲೋ-ವೋಲ್ಟೇಜ್ DC ಸರ್ಕ್ಯೂಟ್‌ನಲ್ಲಿ ಮಾತ್ರ ಕೆಲಸ ಮಾಡುತ್ತವೆ.',
+        },
+        {
+          q: '1.5 HP ವರೆಗಿನ ಬೋರ್‌ವೆಲ್ ಮತ್ತು ಮೋನೋಬ್ಲಾಕ್ ಪಂಪ್‌ಗಳಿಗೆ ಇದು ಸೂಕ್ತವೇ?',
+          a: 'ಹೌದು. 1.5 HP ವರೆಗಿನ ಎಲ್ಲಾ ಸಿಂಗಲ್-ಫೇಸ್ ಮೋನೋಬ್ಲಾಕ್, ಓಪನ್‌ವೆಲ್, ಸೆಂಟ್ರಿಫ್ಯೂಗಲ್ ಮತ್ತು ಬೋರ್‌ವೆಲ್ ಸಬ್‌ಮರ್ಸಿಬಲ್ ಪಂಪ್‌ಗಳಿಗೆ ಸಂಪೂರ್ಣವಾಗಿ ಸೂಕ್ತವಾಗಿದೆ. 25–30A ಇಂಡಸ್ಟ್ರಿಯಲ್ ಕಾಂಟ್ಯಾಕ್ಟರ್ ಸ್ಟಾರ್ಟಿಂಗ್ ಸರ್ಜ್ ಅನ್ನು ಸುಲಭವಾಗಿ ತಡೆದುಕೊಳ್ಳುತ್ತದೆ.',
+        },
+        {
+          q: 'ಮ್ಯಾನುವಲ್ ಬೈಪಾಸ್ ಮೋಡ್ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ?',
+          a: 'ಟ್ಯಾಂಕ್ ತುಂಬಿದ್ದರೂ ಗಾರ್ಡನ್ ಅಥವಾ ಸ್ವಚ್ಛತೆಗೆ ನೀರು ಬೇಕಾದಾಗ ಮುಂಭಾಗದ 15A ಟಾಗಲ್ ಸ್ವಿಚ್ ಅನ್ನು ಮ್ಯಾನುವಲ್ ಬೈಪಾಸ್‌ಗೆ ಹಾಕಿ ಪಂಪ್ ಆನ್ ಮಾಡಬಹುದು. ಬೇಡದಿದ್ದಾಗ ಆಫ್ ಮಾಡಬಹುದು ಅಥವಾ ಮತ್ತೆ ಆಟೋ ಮೋಡ್‌ಗೆ ಬದಲಾಯಿಸಬಹುದು.',
+        },
+      ],
+    },
     refer: {
       kicker: 'ರುವಿಕ್ಸ್ ರೆಫರಲ್ ಬಹುಮಾನ',
       title: 'ಸ್ನೇಹಿತರಿಗೆ ಪರಿಚಯಿಸಿ & ಪ್ರತಿ ಆರ್ಡರ್‌ಗೆ ₹150 ಗಿಫ್ಟ್ ವೋಚರ್ ಪಡೆಯಿರಿ!',
@@ -349,6 +597,8 @@ export const CONTENT = {
     order: {
       kicker: 'ನೇರ ಕಂಪನಿ ಆರ್ಡರ್',
       title: 'ರುವಿಕ್ಸ್ ಕಂಟ್ರೋಲರ್ ಆರ್ಡರ್ ಮಾಡಿ (₹5,605)',
+      branchLabel: 'ನಿಮ್ಮ ಸಮೀಪದ ಶಾಖೆ / ನಗರ ಆಯ್ಕೆಮಾಡಿ *',
+      branchRoutingNote: 'WhatsApp ಆರ್ಡರ್ ತಲುಪುವ ಶಾಖೆ:',
       nameLabel: 'ಗ್ರಾಹಕರ ಹೆಸರು *',
       namePlaceholder: 'ನಿಮ್ಮ ಹೆಸರು ನಮೂದಿಸಿ',
       phoneLabel: 'ಮೊಬೈಲ್ ನಂಬರ್ *',
@@ -361,17 +611,20 @@ export const CONTENT = {
       totalLabel: 'ಒಟ್ಟು ಅಂತಿಮ ಬೆಲೆ',
       freeDelivery: 'ಕರ್ನಾಟಕದಾದ್ಯಂತ ಉಚಿತ ಡೆಲಿವರಿ',
       submitBtn: 'WhatsApp ಮೂಲಕ ಆರ್ಡರ್ ಕನ್ಫರ್ಮ್ ಮಾಡಿ',
-      validationErr: 'ದಯವಿಟ್ಟು ಹೆಸರು, 10 ಅಂಕಿಗಳ ಮೊಬೈಲ್ ನಂಬರ್ ಮತ್ತು ವಿಳಾಸವನ್ನು ಭರ್ತಿ ಮಾಡಿ.',
+      validationErr: 'ದಯವಿಟ್ಟು ಸಮೀಪದ ಶಾಖೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು ಹೆಸರು, 10 ಅಂಕಿಗಳ ಮೊಬೈಲ್ ನಂಬರ್ ಹಾಗೂ ವಿಳಾಸವನ್ನು ಭರ್ತಿ ಮಾಡಿ.',
       readyTitle: 'WhatsApp ಆರ್ಡರ್ ಕಳುಹಿಸಲು ಸಿದ್ಧವಾಗಿದೆ',
-      readySub: 'ಮೈಸೂರು ಕಂಪನಿ ಡೆಸ್ಕ್‌ಗೆ ನೇರವಾಗಿ ಆರ್ಡರ್ ಕಳುಹಿಸಲು ಕೆಳಗಿನ ಬಟನ್ ಒತ್ತಿ:',
+      readySubPrefix: 'ನೇರವಾಗಿ ಆರ್ಡರ್ ಕಳುಹಿಸಲು ಕೆಳಗಿನ ಬಟನ್ ಒತ್ತಿ — ತಲುಪುವ ಶಾಖೆ:',
       sendWaBtn: 'WhatsApp ತೆರೆಯಿರಿ & ಆರ್ಡರ್ ಕಳುಹಿಸಿ',
       copyMsgBtn: 'ವಿವರ ಕಾಪಿ ಮಾಡಿ',
       copiedMsg: 'ಕಾಪಿ ಆಯಿತು',
       editBtn: 'ತಿದ್ದುಪಡಿ ಮಾಡಿ',
     },
     warranty: {
-      kicker: 'ತಕ್ಷಣದ ಡಿಜಿಟಲ್ ವಾರಂಟಿ',
+      kicker: 'ತಕ್ಷಣದ ಡಿಜಿಟಲ್ ವಾರಂಟಿ · ಮೈಸೂರು ಮುಖ್ಯ ಕಚೇರಿ',
       title: '1 ವರ್ಷದ ವಾರಂಟಿ ರಿಜಿಸ್ಟರ್ ಮಾಡಿ',
+      coverageNote:
+        'ಕಂಟ್ರೋಲರ್ ಯೂನಿಟ್‌ಗೆ 1 ವರ್ಷದ ವಾರಂಟಿ ಮತ್ತು ಫ್ಲೋಟ್ ಸ್ವಿಚ್‌ಗಳಿಗೆ 6 ತಿಂಗಳ ವಾರಂಟಿ (ತಯಾರಿಕಾ ದೋಷಗಳಿಗೆ ಮಾತ್ರ).',
+      routingNote: 'ಎಲ್ಲಾ ವಾರಂಟಿ ನೋಂದಣಿಗಳು ಮೈಸೂರು ಮುಖ್ಯ ಕಚೇರಿಯಿಂದ (+91 6363394224) ದೃಢೀಕರಿಸಲ್ಪಡುತ್ತವೆ.',
       nameLabel: 'ಖರೀದಿದಾರರ ಹೆಸರು *',
       namePlaceholder: 'ಖರೀದಿದಾರರ ಹೆಸರು ನಮೂದಿಸಿ',
       phoneLabel: 'ಮೊಬೈಲ್ ನಂಬರ್ *',
@@ -382,12 +635,16 @@ export const CONTENT = {
       cityDatePlaceholder: 'ಉದಾ: ಮೈಸೂರು - 14/12/2026',
       submitBtn: '1 ವರ್ಷದ ವಾರಂಟಿ ಆಕ್ಟಿವೇಟ್ ಮಾಡಿ',
       validationErr: 'ದಯವಿಟ್ಟು ವಾರಂಟಿಯ ಎಲ್ಲಾ ವಿವರಗಳನ್ನು ಭರ್ತಿ ಮಾಡಿ.',
-      readyTitle: 'ವಾರಂಟಿ ಆಕ್ಟಿವೇಷನ್ ಸಿದ್ಧವಾಗಿದೆ',
-      readySub: '1 ವರ್ಷದ ಕಂಪನಿ ವಾರಂಟಿ ಆಕ್ಟಿವೇಟ್ ಮಾಡಲು WhatsApp ಮೂಲಕ ಕಳುಹಿಸಿ:',
+      readyTitle: 'ವಾರಂಟಿ ಆಕ್ಟಿವೇಷನ್ ಸಿದ್ಧವಾಗಿದೆ (ಮೈಸೂರು ಮುಖ್ಯ ಕಚೇರಿ)',
+      readySub: 'ವಾರಂಟಿ ಆಕ್ಟಿವೇಟ್ ಮಾಡಲು +91 6363394224 ಗೆ WhatsApp ಮೂಲಕ ಕಳುಹಿಸಿ:',
       sendWaBtn: 'WhatsApp ಮೂಲಕ ವಾರಂಟಿ ಕಳುಹಿಸಿ',
       copyMsgBtn: 'ವಿವರ ಕಾಪಿ ಮಾಡಿ',
       copiedMsg: 'ಕಾಪಿ ಆಯಿತು',
       editBtn: 'ತಿದ್ದುಪಡಿ ಮಾಡಿ',
+    },
+    floatingWa: {
+      label: 'ಸಹಾಯ ಬೇಕೇ? ಚಾಟ್ ಮಾಡಿ',
+      prefillText: 'ನಮಸ್ಕಾರ RUVIX Control Systems! ನನಗೆ ರುವಿಕ್ಸ್ ಸ್ಮಾರ್ಟ್ ಆಟೋಮ್ಯಾಟಿಕ್ ವಾಟರ್ ಲೆವೆಲ್ ಕಂಟ್ರೋಲರ್ ಬಗ್ಗೆ ಮಾಹಿತಿ ಬೇಕಾಗಿದೆ.',
     },
     footer: {
       desc: 'ಪ್ರತಿ ಹನಿಯಲ್ಲೂ ನಿಖರತೆ, ಪ್ರತಿ ನಿಯಂತ್ರಣದಲ್ಲೂ ನಂಬಿಕೆ. ಮನೆಗಳು ಮತ್ತು ಅಪಾರ್ಟ್‌ಮೆಂಟ್‌ಗಳಿಗಾಗಿ ನಿರ್ಮಿಸಲಾದ ಇಂಡಸ್ಟ್ರಿಯಲ್ ದರ್ಜೆಯ ವಾಟರ್ ಕಂಟ್ರೋಲರ್.',

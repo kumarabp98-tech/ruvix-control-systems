@@ -21,6 +21,8 @@ import {
 } from './data/translations';
 import { ResilientImage } from './components/ResilientImage';
 import { LedPanelSimulator } from './components/LedPanelSimulator';
+import { ReviewsSection } from './components/ReviewsSection';
+import { WiringAndFaqSection } from './components/WiringAndFaqSection';
 import { ReferralSection } from './components/ReferralSection';
 import { OrderAndWarrantySection } from './components/OrderAndWarrantySection';
 
@@ -96,10 +98,16 @@ export default function App() {
               {t.nav.demo}
             </a>
             <a
-              href="#refer"
+              href="#reviews"
               className="hover:text-[#d4af37] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
-              {t.nav.refer}
+              {t.nav.reviews}
+            </a>
+            <a
+              href="#wiring-faq"
+              className="hover:text-[#d4af37] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+            >
+              {t.nav.wiringFaq}
             </a>
             <a
               href="#warranty"
@@ -362,6 +370,14 @@ export default function App() {
 
         <div className="hoysala-divider" aria-hidden="true" />
 
+        {/* Verified Customer Reviews (5.0 ★★★★★ Across Karnataka) */}
+        <ReviewsSection lang={lang} />
+
+        {/* 3-Step Visual Wiring Guide & 4-Question FAQ Accordion */}
+        <WiringAndFaqSection lang={lang} />
+
+        <div className="hoysala-divider" aria-hidden="true" />
+
         {/* Refer a Friend & Earn up to ₹1,00,000 */}
         <ReferralSection lang={lang} onApplyReferralToOrder={handleApplyReferral} />
 
@@ -434,11 +450,22 @@ export default function App() {
             </div>
           </div>
 
-          <p className="text-center text-xs text-slate-400 pt-6">
+          <p className="text-center text-xs text-slate-400 pt-6 pb-10 sm:pb-4">
             {t.footer.copyright}
           </p>
         </div>
       </footer>
+
+      {/* Floating Bottom-Right WhatsApp Help Button */}
+      <a
+        href={`https://wa.me/${COMPANY_WA}?text=${encodeURIComponent(t.floatingWa.prefillText)}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#15803d] hover:bg-[#166534] text-white font-bold text-xs sm:text-sm shadow-lg border border-white/15 transition-transform duration-150 hover:-translate-y-0.5 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#15803d]"
+      >
+        <MessageCircle className="w-4 h-4 shrink-0" />
+        <span>{t.floatingWa.label}</span>
+      </a>
     </div>
   );
 }

@@ -1,10 +1,52 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { Check, Copy, ExternalLink, Minus, Plus, ShieldCheck } from 'lucide-react';
-import { COMPANY_WA, CONTENT, UNIT_PRICE, type Language } from '../data/translations';
+import { Check, Copy, ExternalLink, MapPin, Minus, Plus, ShieldCheck } from 'lucide-react';
+import {
+  COMPANY_WA,
+  CONTENT,
+  ORDER_BRANCHES,
+  UNIT_PRICE,
+  type Language,
+  type OrderBranchId,
+} from '../data/translations';
 
 interface OrderAndWarrantySectionProps {
   lang: Language;
   prefilledReferralCode: string;
+}
+
+const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+const WEB3FORMS_ACCESS_KEY =
+  import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '65edeef7-5aca-4919-8939-2a68a0a7b997';
+
+const BRANCH_CITY_PREFIXES: Record<OrderBranchId, string> = {
+  mysuru: 'Mysuru, ',
+  bengaluru: 'Bengaluru, ',
+  hassan: 'Hassan, ',
+  other: '',
+};
+
+const KNOWN_PREFIX_REGEX = /^(Mysuru|Bengaluru|Hassan),\s*/i;
+
+function submitToWeb3Forms(payload: Record<string, string>) {
+  try {
+    void fetch(WEB3FORMS_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_ACCESS_KEY,
+        from_name: 'RUVIX Control Systems Website',
+        ...payload,
+      }),
+      keepalive: true,
+    }).catch(() => {
+      // Silent background submission: never block customer WhatsApp flow
+    });
+  } catch {
+    // Ignore network/environment errors silently
+  }
 }
 
 export function OrderAndWarrantySection({
@@ -14,17 +56,23 @@ export function OrderAndWarrantySection({
   const to = CONTENT[lang].order;
   const tw = CONTENT[lang].warranty;
 
-  // Order Form State
+  // Order Form State (defaults cleanly to Mysuru Branch with auto-filled city prefix)
+  const [selectedBranchId, setSelectedBranchId] = useState<OrderBranchId>('mysuru');
   const [ordName, setOrdName] = useState('');
   const [ordPhone, setOrdPhone] = useState('');
-  const [ordAddress, setOrdAddress] = useState('');
+  const [ordAddress, setOrdAddress] = useState('Mysuru, ');
   const [ordQty, setOrdQty] = useState(1);
   const [ordRefCode, setOrdRefCode] = useState('');
   const [ordError, setOrdError] = useState('');
-  const [ordMessage, setOrdMessage] = useState<string | null>(null);
+  const [ordPayload, setOrdPayload] = useState<{
+    message: string;
+    waNumber: string;
+    branchLabel: string;
+    phoneIntl: string;
+  } | null>(null);
   const [ordCopied, setOrdCopied] = useState(false);
 
-  // Warranty Form State
+  // Warranty Form State (always routes to Mysuru Head Office +91 6363394224)
   const [warName, setWarName] = useState('');
   const [warPhone, setWarPhone] = useState('');
   const [warSerial, setWarSerial] = useState('');
@@ -39,19 +87,55 @@ export function OrderAndWarrantySection({
     }
   }, [prefilledReferralCode]);
 
+  const selectedBranch =
+    ORDER_BRANCHES.find((b) => b.id === selectedBranchId) ?? ORDER_BRANCHES[0];
   const totalAmount = (UNIT_PRICE * ordQty).toLocaleString('en-IN');
+
+  function handleSelectBranch(branchId: OrderBranchId) {
+    setSelectedBranchId(branchId);
+    setOrdError('');
+    const nextPrefix = BRANCH_CITY_PREFIXES[branchId];
+    setOrdAddress((prev) => {
+      const remainder = prev.replace(KNOWN_PREFIX_REGEX, '').trimStart();
+      if (branchId === 'other') {
+        return remainder;
+      }
+      return `${nextPrefix}${remainder}`;
+    });
+  }
 
   function handleOrderSubmit(e: FormEvent) {
     e.preventDefault();
     const cleanPhone = ordPhone.replace(/\D/g, '');
-    if (!ordName.trim() || cleanPhone.length < 10 || !ordAddress.trim()) {
+    const trimmedAddress = ordAddress.trim();
+    if (!ordName.trim() || cleanPhone.length < 10 || !trimmedAddress) {
       setOrdError(to.validationErr);
       return;
     }
     setOrdError('');
     const refText = ordRefCode.trim() || 'Direct (None)';
-    const msg = `*NEW ORDER - RUVIX CONTROL SYSTEMS*\n----------------------------------\n*Product:* RUVIX Smart Water Controller (Complete Set)\n*Quantity:* ${ordQty}\n*Final Price:* ₹${totalAmount} (All-Inclusive + Free Delivery)\n*Customer Name:* ${ordName.trim()}\n*Mobile:* ${cleanPhone}\n*Address:* ${ordAddress.trim()}\n*Referral ID:* ${refText}\n----------------------------------\nPlease confirm my order!`;
-    setOrdMessage(msg);
+    const branchDisplay = lang === 'en' ? selectedBranch.labelEn : selectedBranch.labelKn;
+
+    // Silent background email backup via Web3Forms
+    submitToWeb3Forms({
+      subject: `New RUVIX Order - ${selectedBranch.labelEn} - ${ordName.trim()}`,
+      form_type: 'New Order',
+      customer_name: ordName.trim(),
+      mobile: cleanPhone,
+      branch: `${selectedBranch.labelEn} (${selectedBranch.phoneIntl})`,
+      delivery_address: trimmedAddress,
+      quantity: String(ordQty),
+      total_price: `₹${totalAmount} (All-Inclusive + Free Delivery)`,
+      referral_id: refText,
+    });
+
+    const msg = `*NEW ORDER - RUVIX CONTROL SYSTEMS*\n----------------------------------\n*Nearest Branch:* ${selectedBranch.labelEn} (${selectedBranch.phoneIntl})\n*Product:* RUVIX Smart Water Controller (Complete Set)\n*Quantity:* ${ordQty}\n*Final Price:* ₹${totalAmount} (All-Inclusive + Free Delivery)\n*Customer Name:* ${ordName.trim()}\n*Mobile:* ${cleanPhone}\n*Address:* ${trimmedAddress}\n*Referral ID:* ${refText}\n----------------------------------\nPlease confirm my order!`;
+    setOrdPayload({
+      message: msg,
+      waNumber: selectedBranch.waNumber,
+      branchLabel: branchDisplay,
+      phoneIntl: selectedBranch.phoneIntl,
+    });
     setOrdCopied(false);
   }
 
@@ -63,7 +147,22 @@ export function OrderAndWarrantySection({
       return;
     }
     setWarError('');
-    const msg = `*1-YEAR WARRANTY REGISTRATION - RUVIX*\n----------------------------------\n*Buyer Name:* ${warName.trim()}\n*Mobile:* ${cleanPhone}\n*Serial Number:* ${warSerial.trim().toUpperCase()}\n*City & Purchase Date:* ${warCityDate.trim()}\n----------------------------------\nPlease activate my 1-Year Company Warranty!`;
+    const formattedSerial = warSerial.trim().toUpperCase();
+
+    // Silent background email backup via Web3Forms
+    submitToWeb3Forms({
+      subject: `1-Year Warranty Registration - ${formattedSerial} - ${warName.trim()}`,
+      form_type: '1-Year Warranty Registration',
+      customer_name: warName.trim(),
+      mobile: cleanPhone,
+      branch: 'Mysuru Head Office (+91 6363394224)',
+      serial_number: formattedSerial,
+      purchase_date: warCityDate.trim(),
+      warranty_terms:
+        '1-Year Warranty on Controller Unit & 6-Month Warranty on Float Switches (Manufacturing defects only)',
+    });
+
+    const msg = `*1-YEAR WARRANTY REGISTRATION - RUVIX*\n----------------------------------\n*Office:* Mysuru Head Office (+91 6363394224)\n*Buyer Name:* ${warName.trim()}\n*Mobile:* ${cleanPhone}\n*Serial Number:* ${formattedSerial}\n*City & Purchase Date:* ${warCityDate.trim()}\n*Terms:* 1-Year Controller Unit / 6-Month Float Switches (Manufacturing defects only)\n----------------------------------\nPlease activate my Company Warranty!`;
     setWarMessage(msg);
     setWarCopied(false);
   }
@@ -87,8 +186,62 @@ export function OrderAndWarrantySection({
               {to.title}
             </h3>
 
-            {!ordMessage ? (
+            {!ordPayload ? (
               <form onSubmit={handleOrderSubmit} className="space-y-4" noValidate>
+                {/* Required 4-Branch Selector */}
+                <div>
+                  <span className="block text-xs font-bold text-[#0a192f] mb-2">
+                    {to.branchLabel}
+                  </span>
+                  <div
+                    className="grid grid-cols-1 sm:grid-cols-2 gap-2.5"
+                    role="radiogroup"
+                    aria-label={to.branchLabel}
+                  >
+                    {ORDER_BRANCHES.map((branch) => {
+                      const active = selectedBranchId === branch.id;
+                      return (
+                        <button
+                          key={branch.id}
+                          type="button"
+                          role="radio"
+                          aria-checked={active}
+                          onClick={() => handleSelectBranch(branch.id)}
+                          className={`text-left px-3.5 py-2.5 rounded-xl border transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0a192f] ${
+                            active
+                              ? 'bg-[#0a192f] border-[#d4af37] text-white shadow-sm'
+                              : 'bg-[#fdfbf7] border-slate-300 text-[#0a192f] hover:border-[#d4af37]'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-xs sm:text-sm font-bold leading-snug">
+                              {lang === 'en' ? branch.labelEn : branch.labelKn}
+                            </span>
+                            <MapPin
+                              className={`w-3.5 h-3.5 shrink-0 ${
+                                active ? 'text-[#d4af37]' : 'text-slate-400'
+                              }`}
+                            />
+                          </div>
+                          <p
+                            className={`text-[11px] font-mono mt-0.5 tabular-nums ${
+                              active ? 'text-[#f3e5ab]' : 'text-slate-500'
+                            }`}
+                          >
+                            {branch.phoneIntl}
+                          </p>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {selectedBranch && (
+                    <p className="text-xs text-[#059669] font-semibold mt-2 tabular-nums">
+                      {to.branchRoutingNote}{' '}
+                      {lang === 'en' ? selectedBranch.deskEn : selectedBranch.deskKn} ({selectedBranch.phoneIntl})
+                    </p>
+                  )}
+                </div>
+
                 <div>
                   <label htmlFor="ord-name" className="block text-xs font-bold text-[#0a192f] mb-1.5">
                     {to.nameLabel}
@@ -203,14 +356,20 @@ export function OrderAndWarrantySection({
               <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 space-y-4">
                 <div>
                   <h4 className="text-base font-bold text-emerald-950">{to.readyTitle}</h4>
-                  <p className="text-xs text-emerald-800 mt-1">{to.readySub}</p>
+                  <p className="text-xs text-emerald-800 mt-1">
+                    {to.readySubPrefix}{' '}
+                    <strong className="font-bold">
+                      {ordPayload.branchLabel} ({ordPayload.phoneIntl})
+                    </strong>
+                    :
+                  </p>
                 </div>
                 <pre className="bg-white border border-emerald-200 rounded-xl p-3.5 text-xs font-mono text-slate-800 whitespace-pre-wrap leading-relaxed">
-                  {ordMessage}
+                  {ordPayload.message}
                 </pre>
                 <div className="flex flex-wrap gap-2.5">
                   <a
-                    href={`https://wa.me/${COMPANY_WA}?text=${encodeURIComponent(ordMessage)}`}
+                    href={`https://wa.me/${ordPayload.waNumber}?text=${encodeURIComponent(ordPayload.message)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-bold text-sm transition-colors whitespace-nowrap"
@@ -220,7 +379,7 @@ export function OrderAndWarrantySection({
                   </a>
                   <button
                     type="button"
-                    onClick={() => copyText(ordMessage, setOrdCopied)}
+                    onClick={() => copyText(ordPayload.message, setOrdCopied)}
                     className="inline-flex items-center gap-1.5 py-3 px-4 rounded-xl bg-white border border-emerald-300 text-emerald-900 hover:bg-emerald-100 font-semibold text-sm transition-colors cursor-pointer whitespace-nowrap"
                   >
                     {ordCopied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
@@ -229,7 +388,7 @@ export function OrderAndWarrantySection({
                 </div>
                 <button
                   type="button"
-                  onClick={() => setOrdMessage(null)}
+                  onClick={() => setOrdPayload(null)}
                   className="text-xs font-semibold text-slate-600 hover:text-[#0a192f] underline underline-offset-4 cursor-pointer"
                 >
                   {to.editBtn}
@@ -239,16 +398,22 @@ export function OrderAndWarrantySection({
           </div>
         </div>
 
-        {/* 1-Year Product Warranty Registration Form */}
+        {/* 1-Year Product Warranty Registration Form (Strictly Mysuru Head Office +91 6363394224) */}
         <div id="warranty" className="bg-white border border-[#e6d5b8] rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col justify-between">
           <div>
             <p className="text-xs font-bold tracking-wide text-[#059669] mb-1">
               {tw.kicker}
             </p>
-            <h3 className="text-xl sm:text-2xl font-extrabold text-[#0a192f] mb-5 flex items-center gap-2">
+            <h3 className="text-xl sm:text-2xl font-extrabold text-[#0a192f] mb-4 flex items-center gap-2">
               <ShieldCheck className="w-6 h-6 text-[#d4af37] shrink-0" />
               <span>{tw.title}</span>
             </h3>
+
+            {/* Clear Warranty Coverage Note */}
+            <div className="mb-5 bg-[#fdfbf7] border border-[#e6d5b8] rounded-xl p-3.5 text-xs leading-relaxed">
+              <p className="font-bold text-[#0a192f]">{tw.coverageNote}</p>
+              <p className="text-slate-600 mt-1 tabular-nums">{tw.routingNote}</p>
+            </div>
 
             {!warMessage ? (
               <form onSubmit={handleWarrantySubmit} className="space-y-4" noValidate>

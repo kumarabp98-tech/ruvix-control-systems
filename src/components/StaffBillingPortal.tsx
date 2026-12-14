@@ -1,13 +1,16 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { jsPDF } from 'jspdf';
 import {
   ArrowLeft,
+  Clock,
   Download,
   Eye,
   EyeOff,
   FileText,
   Lock,
   LogOut,
+  Minus,
+  Plus,
   Printer,
   RefreshCw,
 } from 'lucide-react';
@@ -22,7 +25,13 @@ type BillingBranch = 'Mysuru' | 'Hassan' | 'Bengaluru';
 type GstMode = 'with_gst' | 'without_gst';
 
 const WARRANTY_TERMS =
-  '1-Year Warranty on Controller Unit & 6-Month Warranty on Float Switches (Manufacturing defects only)';
+  '1-Year Assured Service Warranty on Controller Unit & 6-Month Warranty on Float Switches (Covers manufacturing defects only; physical/burn damage from external short-circuits excluded).';
+
+const WARRANTY_REGISTRATION_NOTE =
+  'Please register your product serial number for warranty activation on our website (https://ruvix-control-systems-puce.vercel.app) or via WhatsApp: +91 9008201036 / +91 8884044448 / +91 6363394224.';
+
+const ONLINE_INVOICE_NOTE =
+  'This is a computer-generated digital invoice for an online order; no physical signature is required.';
 
 const DEFAULT_MODEL = 'RUVIX Smart Automatic Water Level Controller (RUVIX-AUTO-01)';
 
@@ -35,19 +44,17 @@ function generateInvoiceNumber(): string {
   return `RVX-${y}${m}${d}-${suffix}`;
 }
 
-function getTodayIso(): string {
-  const now = new Date();
-  const y = now.getFullYear();
-  const m = String(now.getMonth() + 1).padStart(2, '0');
-  const d = String(now.getDate()).padStart(2, '0');
-  return `${y}-${m}-${d}`;
-}
-
-function formatDisplayDate(isoDate: string): string {
-  if (!isoDate) return '';
-  const parts = isoDate.split('-');
-  if (parts.length !== 3) return isoDate;
-  return `${parts[2]}/${parts[1]}/${parts[0]}`;
+function formatLiveDateTime(date: Date = new Date()): string {
+  const d = String(date.getDate()).padStart(2, '0');
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const y = date.getFullYear();
+  let hours = date.getHours();
+  const minutes = String(date.getMinutes()).padStart(2, '0');
+  const ampm = hours >= 12 ? 'PM' : 'AM';
+  hours = hours % 12;
+  if (hours === 0) hours = 12;
+  const hh = String(hours).padStart(2, '0');
+  return `${d}/${m}/${y}, ${hh}:${minutes} ${ampm}`;
 }
 
 function formatInr(amount: number, showDecimals: boolean): string {
@@ -255,18 +262,30 @@ export function StaffBillingPortal({ onBackToSite }: StaffBillingPortalProps) {
   const [orderType, setOrderType] = useState<BillingOrderType>('Online Order');
   const [branch, setBranch] = useState<BillingBranch>('Mysuru');
   const [invoiceNumber, setInvoiceNumber] = useState<string>(() => generateInvoiceNumber());
-  const [invoiceDate, setInvoiceDate] = useState<string>(() => getTodayIso());
+  const [invoiceDateTime, setInvoiceDateTime] = useState<string>(() => formatLiveDateTime());
+  const [isDateTimeManual, setIsDateTimeManual] = useState<boolean>(false);
   const [customerName, setCustomerName] = useState('');
   const [customerMobile, setCustomerMobile] = useState('');
   const [customerAddress, setCustomerAddress] = useState('');
   const [productModel, setProductModel] = useState(DEFAULT_MODEL);
   const [serialNumber, setSerialNumber] = useState('');
-  const [quantity, setQuantity] = useState<number>(1);
-  const [unitPrice, setUnitPrice] = useState<number>(UNIT_PRICE);
+  const [quantityInput, setQuantityInput] = useState<string>('1');
+  const [unitPriceInput, setUnitPriceInput] = useState<string>(String(UNIT_PRICE));
   const [isSavingPdf, setIsSavingPdf] = useState(false);
 
-  const safeQty = Number.isFinite(quantity) && quantity > 0 ? quantity : 1;
-  const safePrice = Number.isFinite(unitPrice) && unitPrice >= 0 ? unitPrice : 0;
+  // Keep invoice Date & Time live automatically unless staff manually edited it
+  useEffect(() => {
+    if (isDateTimeManual) return;
+    const timer = window.setInterval(() => {
+      setInvoiceDateTime(formatLiveDateTime());
+    }, 15000);
+    return () => window.clearInterval(timer);
+  }, [isDateTimeManual]);
+
+  const parsedQty = quantityInput.trim() === '' ? 0 : parseInt(quantityInput, 10);
+  const safeQty = Number.isFinite(parsedQty) && parsedQty >= 0 ? parsedQty : 0;
+  const parsedPrice = unitPriceInput.trim() === '' ? 0 : parseFloat(unitPriceInput);
+  const safePrice = Number.isFinite(parsedPrice) && parsedPrice >= 0 ? parsedPrice : 0;
   const subtotal = safeQty * safePrice;
   const cgst = gstMode === 'with_gst' ? +(subtotal * 0.09).toFixed(2) : 0;
   const sgst = gstMode === 'with_gst' ? +(subtotal * 0.09).toFixed(2) : 0;
@@ -314,12 +333,20 @@ export function StaffBillingPortal({ onBackToSite }: StaffBillingPortalProps) {
   }
 
   function handlePrint() {
+    if (!isDateTimeManual) {
+      setInvoiceDateTime(formatLiveDateTime());
+    }
     window.print();
   }
 
   async function handleSavePdf() {
     setIsSavingPdf(true);
     try {
+      const effectiveDateTime = isDateTimeManual ? invoiceDateTime.trim() : formatLiveDateTime();
+      if (!isDateTimeManual) {
+        setInvoiceDateTime(effectiveDateTime);
+      }
+
       const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
       const pageWidth = doc.internal.pageSize.getWidth();
       const margin = 14;
@@ -355,7 +382,7 @@ export function StaffBillingPortal({ onBackToSite }: StaffBillingPortalProps) {
       doc.setFontSize(8.5);
       doc.setTextColor(71, 85, 105);
       doc.text(`Invoice No: ${invoiceNumber || '-'}`, pageWidth - margin, y + 12, { align: 'right' });
-      doc.text(`Date: ${formatDisplayDate(invoiceDate) || '-'}`, pageWidth - margin, y + 16.5, {
+      doc.text(`Date & Time: ${effectiveDateTime || '-'}`, pageWidth - margin, y + 16.5, {
         align: 'right',
       });
       if (gstMode === 'with_gst' && gstin.trim()) {
@@ -516,40 +543,91 @@ export function StaffBillingPortal({ onBackToSite }: StaffBillingPortalProps) {
       doc.text(`Amount in Words: ${numberToIndianWords(grandTotal)}`, margin, y);
       y += 12;
 
-      // Warranty Terms Box
+      // Service Terms & Warranty Registration Box
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8);
+      const warrantyLines = doc.splitTextToSize(
+        `Warranty Terms: ${WARRANTY_TERMS}`,
+        contentWidth - 8
+      );
+      const registrationLines = doc.splitTextToSize(
+        `Registration Note: ${WARRANTY_REGISTRATION_NOTE}`,
+        contentWidth - 8
+      );
+      const lineStep = 4.2;
+      const boxHeight =
+        10.5 + warrantyLines.length * lineStep + 3 + registrationLines.length * lineStep + 4;
+
       doc.setFillColor(253, 251, 247);
       doc.setDrawColor(212, 175, 55);
       doc.setLineWidth(0.5);
-      doc.roundedRect(margin, y, contentWidth, 20, 2, 2, 'FD');
+      doc.roundedRect(margin, y, contentWidth, boxHeight, 2, 2, 'FD');
+
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(8.5);
       doc.setTextColor(10, 25, 47);
-      doc.text('WARRANTY TERMS & CONDITIONS:', margin + 4, y + 6.5);
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(8.5);
-      doc.setTextColor(51, 65, 85);
-      const termsLines = doc.splitTextToSize(WARRANTY_TERMS, contentWidth - 8);
-      doc.text(termsLines, margin + 4, y + 12.5);
+      doc.text('SERVICE TERMS & WARRANTY REGISTRATION', margin + 4, y + 6.5);
 
-      y += 32;
-
-      // Authorized Signatory Footer
-      doc.setDrawColor(203, 213, 225);
-      doc.line(pageWidth - margin - 55, y + 12, pageWidth - margin, y + 12);
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(8.5);
-      doc.setTextColor(10, 25, 47);
-      doc.text('For RUVIX CONTROL SYSTEMS', pageWidth - margin, y + 17, { align: 'right' });
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(8);
-      doc.setTextColor(100, 116, 139);
-      doc.text('Authorized Signatory', pageWidth - margin, y + 21.5, { align: 'right' });
+      doc.setTextColor(51, 65, 85);
+      const warrantyTextY = y + 12;
+      doc.text(warrantyLines, margin + 4, warrantyTextY);
 
+      const regTextY = warrantyTextY + warrantyLines.length * lineStep + 2.5;
+      doc.text(registrationLines, margin + 4, regTextY);
+
+      y += boxHeight + 8;
+
+      // Conditional Footer: Dual Signatures for Offline Direct Sale vs Digital Note for Online Order
+      doc.setDrawColor(226, 232, 240);
+      doc.setLineWidth(0.4);
+      doc.line(margin, y, pageWidth - margin, y);
+      y += 6;
+
+      if (orderType === 'Offline Direct Sale') {
+        doc.setDrawColor(148, 163, 184);
+        doc.setLineWidth(0.4);
+        // Bottom Left: Customer Signature
+        doc.line(margin, y + 14, margin + 55, y + 14);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(8.5);
+        doc.setTextColor(10, 25, 47);
+        doc.text('Customer Signature', margin, y + 19);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(7.5);
+        doc.setTextColor(100, 116, 139);
+        doc.text('Received in good condition', margin, y + 23.5);
+
+        // Bottom Right: Authorized Signatory (RUVIX CONTROL SYSTEMS)
+        doc.line(pageWidth - margin - 62, y + 14, pageWidth - margin, y + 14);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(8.5);
+        doc.setTextColor(10, 25, 47);
+        doc.text('Authorized Signatory', pageWidth - margin, y + 19, { align: 'right' });
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(7.5);
+        doc.setTextColor(100, 116, 139);
+        doc.text('(RUVIX CONTROL SYSTEMS)', pageWidth - margin, y + 23.5, { align: 'right' });
+
+        y += 31;
+      } else {
+        doc.setFont('helvetica', 'italic');
+        doc.setFontSize(8.5);
+        doc.setTextColor(71, 85, 105);
+        const onlineNoteLines = doc.splitTextToSize(ONLINE_INVOICE_NOTE, contentWidth);
+        doc.text(onlineNoteLines, pageWidth / 2, y + 5, { align: 'center' });
+        y += onlineNoteLines.length * 4.5 + 9;
+      }
+
+      doc.setFont('helvetica', 'normal');
       doc.setFontSize(7.5);
+      doc.setTextColor(100, 116, 139);
       doc.text(
         'Thank you for choosing RUVIX Control Systems — Engineered in Karnataka.',
-        margin,
-        y + 21.5
+        pageWidth / 2,
+        y,
+        { align: 'center' }
       );
 
       const safeFilePart = (invoiceNumber || 'RUVIX-BILL').replace(/[^a-zA-Z0-9-_]/g, '');
@@ -823,15 +901,33 @@ export function StaffBillingPortal({ onBackToSite }: StaffBillingPortalProps) {
 
               <div>
                 <label htmlFor="bill-date" className="block text-xs font-bold text-[#0a192f] mb-1">
-                  Invoice Date
+                  Date &amp; Time {!isDateTimeManual && <span className="font-normal text-emerald-700">(Live)</span>}
                 </label>
-                <input
-                  id="bill-date"
-                  type="date"
-                  value={invoiceDate}
-                  onChange={(e) => setInvoiceDate(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono text-slate-900 focus:outline-none focus:border-[#0a192f]"
-                />
+                <div className="flex gap-1.5">
+                  <input
+                    id="bill-date"
+                    type="text"
+                    value={invoiceDateTime}
+                    onChange={(e) => {
+                      setInvoiceDateTime(e.target.value);
+                      setIsDateTimeManual(true);
+                    }}
+                    placeholder="DD/MM/YYYY, hh:mm AM/PM"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-mono text-slate-900 focus:outline-none focus:border-[#0a192f]"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setInvoiceDateTime(formatLiveDateTime());
+                      setIsDateTimeManual(false);
+                    }}
+                    title="Reset to current live date & time"
+                    aria-label="Reset to current live date & time"
+                    className="px-2.5 rounded-xl border border-slate-300 bg-[#fdfbf7] hover:bg-slate-100 text-slate-700 cursor-pointer shrink-0"
+                  >
+                    <Clock className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -915,15 +1011,37 @@ export function StaffBillingPortal({ onBackToSite }: StaffBillingPortalProps) {
                 <label htmlFor="bill-qty" className="block text-xs font-bold text-[#0a192f] mb-1">
                   Quantity
                 </label>
-                <input
-                  id="bill-qty"
-                  type="number"
-                  min={1}
-                  max={500}
-                  value={quantity}
-                  onChange={(e) => setQuantity(Math.max(1, Number(e.target.value) || 1))}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono text-slate-900 focus:outline-none focus:border-[#0a192f]"
-                />
+                <div className="flex items-stretch">
+                  <button
+                    type="button"
+                    onClick={() => setQuantityInput(String(Math.max(0, safeQty - 1)))}
+                    disabled={safeQty <= 0}
+                    aria-label="Decrease quantity"
+                    className="w-8 flex items-center justify-center rounded-l-xl border border-r-0 border-slate-300 bg-[#fdfbf7] hover:bg-slate-100 disabled:opacity-40 text-slate-700 cursor-pointer shrink-0"
+                  >
+                    <Minus className="w-3.5 h-3.5" />
+                  </button>
+                  <input
+                    id="bill-qty"
+                    type="text"
+                    inputMode="numeric"
+                    value={quantityInput}
+                    onChange={(e) => {
+                      const cleaned = e.target.value.replace(/[^\d]/g, '').slice(0, 4);
+                      setQuantityInput(cleaned);
+                    }}
+                    placeholder="0"
+                    className="w-full min-w-0 px-2 py-2 border border-slate-300 text-sm text-center font-mono text-slate-900 focus:outline-none focus:border-[#0a192f] focus:z-10"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setQuantityInput(String(Math.min(9999, safeQty + 1)))}
+                    aria-label="Increase quantity"
+                    className="w-8 flex items-center justify-center rounded-r-xl border border-l-0 border-slate-300 bg-[#fdfbf7] hover:bg-slate-100 text-slate-700 cursor-pointer shrink-0"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                  </button>
+                </div>
               </div>
 
               <div>
@@ -932,11 +1050,17 @@ export function StaffBillingPortal({ onBackToSite }: StaffBillingPortalProps) {
                 </label>
                 <input
                   id="bill-price"
-                  type="number"
-                  min={0}
-                  step="1"
-                  value={unitPrice}
-                  onChange={(e) => setUnitPrice(Math.max(0, Number(e.target.value) || 0))}
+                  type="text"
+                  inputMode="decimal"
+                  value={unitPriceInput}
+                  onChange={(e) => {
+                    const cleaned = e.target.value.replace(/[^\d.]/g, '');
+                    const parts = cleaned.split('.');
+                    const normalized =
+                      parts.length > 2 ? `${parts[0]}.${parts.slice(1).join('')}` : cleaned;
+                    setUnitPriceInput(normalized);
+                  }}
+                  placeholder="0"
                   className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono text-slate-900 focus:outline-none focus:border-[#0a192f]"
                 />
               </div>
@@ -1008,8 +1132,8 @@ export function StaffBillingPortal({ onBackToSite }: StaffBillingPortalProps) {
                     {invoiceNumber || '—'}
                   </p>
                   <p className="text-xs font-mono text-slate-700 mt-0.5 tabular-nums">
-                    <span className="font-semibold text-slate-500">Date:</span>{' '}
-                    {formatDisplayDate(invoiceDate) || '—'}
+                    <span className="font-semibold text-slate-500">Date &amp; Time:</span>{' '}
+                    {invoiceDateTime.trim() || '—'}
                   </p>
                   {gstMode === 'with_gst' && (
                     <p className="text-xs font-mono font-bold text-[#0a192f] mt-1 tabular-nums">
@@ -1146,25 +1270,45 @@ export function StaffBillingPortal({ onBackToSite }: StaffBillingPortalProps) {
                 </p>
               </div>
 
-              {/* Warranty Terms & Authorized Signatory */}
-              <div className="mt-4 bg-[#fdfbf7] border border-[#d4af37] rounded-xl p-4">
+              {/* Service Terms & Warranty Registration */}
+              <div className="mt-4 bg-[#fdfbf7] border border-[#d4af37] rounded-xl p-4 space-y-2">
                 <p className="text-[11px] font-bold tracking-wide text-[#0a192f] uppercase">
-                  Warranty Terms &amp; Conditions
+                  Service Terms &amp; Warranty Registration
                 </p>
-                <p className="text-xs text-slate-700 mt-1 leading-relaxed font-medium">
+                <p className="text-xs text-slate-700 leading-relaxed">
+                  <span className="font-bold text-[#0a192f]">Warranty Terms:</span>{' '}
                   {WARRANTY_TERMS}
+                </p>
+                <p className="text-xs text-slate-700 leading-relaxed">
+                  <span className="font-bold text-[#0a192f]">Registration Note:</span>{' '}
+                  {WARRANTY_REGISTRATION_NOTE}
                 </p>
               </div>
 
-              <div className="mt-8 pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-                <p className="text-[11px] text-slate-500">
+              {/* Conditional Signatures / Digital Invoice Footer */}
+              <div className="mt-6 pt-5 border-t border-slate-200">
+                {orderType === 'Offline Direct Sale' ? (
+                  <div className="grid grid-cols-2 gap-6 items-end pt-6">
+                    <div>
+                      <div className="w-40 max-w-full border-b border-slate-400 mb-1.5" />
+                      <p className="text-xs font-bold text-[#0a192f]">Customer Signature</p>
+                      <p className="text-[11px] text-slate-500">Received in good condition</p>
+                    </div>
+                    <div className="text-right">
+                      <div className="w-48 max-w-full border-b border-slate-400 mb-1.5 ml-auto" />
+                      <p className="text-xs font-bold text-[#0a192f]">Authorized Signatory</p>
+                      <p className="text-[11px] text-slate-500">(RUVIX CONTROL SYSTEMS)</p>
+                    </div>
+                  </div>
+                ) : (
+                  <p className="text-xs italic text-slate-600 text-center py-2">
+                    {ONLINE_INVOICE_NOTE}
+                  </p>
+                )}
+
+                <p className="text-[11px] text-slate-500 text-center mt-5">
                   Thank you for choosing RUVIX Control Systems — Engineered in Karnataka.
                 </p>
-                <div className="sm:text-right">
-                  <div className="w-40 border-b border-slate-400 mb-1.5 sm:ml-auto" />
-                  <p className="text-xs font-bold text-[#0a192f]">For RUVIX CONTROL SYSTEMS</p>
-                  <p className="text-[11px] text-slate-500">Authorized Signatory</p>
-                </div>
               </div>
             </div>
           </section>

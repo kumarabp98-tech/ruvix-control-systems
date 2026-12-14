@@ -76,9 +76,17 @@ export default function App() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
           <a
             href="#top"
-            className="font-display text-base sm:text-lg font-extrabold tracking-wide text-[#d4af37] whitespace-nowrap shrink-0"
+            aria-label="RUVIX CONTROL SYSTEMS Home"
+            className="inline-flex items-center bg-white rounded-full px-3.5 py-1.5 shadow-sm border border-[#d4af37]/60 shrink-0 transition-transform duration-150 hover:scale-[1.02]"
           >
-            RUVIX CONTROL SYSTEMS
+            <span className="block overflow-hidden aspect-[3.25/1] h-8 sm:h-9">
+              <img
+                src={ASSETS.brandLogo}
+                alt="RUVIX CONTROL SYSTEMS"
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover object-center scale-[1.24]"
+              />
+            </span>
           </a>
 
           <nav
@@ -170,6 +178,16 @@ export default function App() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
               <div className="lg:col-span-7 flex flex-col justify-between">
                 <div>
+                  <div className="inline-flex items-center bg-white rounded-2xl px-4 sm:px-5 py-2.5 shadow-md border border-[#d4af37]/60 mb-5">
+                    <span className="block overflow-hidden aspect-[3.25/1] h-11 sm:h-14">
+                      <img
+                        src={ASSETS.brandLogo}
+                        alt="RUVIX CONTROL SYSTEMS"
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover object-center scale-[1.24]"
+                      />
+                    </span>
+                  </div>
                   <h1 className="text-[clamp(1.85rem,3.6vw,3.15rem)] font-extrabold leading-[1.16] tracking-tight text-white text-balance">
                     {t.hero.title}
                   </h1>
@@ -394,9 +412,16 @@ export default function App() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-slate-800">
             <div>
-              <h4 className="font-display text-base font-extrabold text-[#d4af37] tracking-wide mb-3">
-                RUVIX CONTROL SYSTEMS
-              </h4>
+              <div className="inline-flex items-center bg-white rounded-xl px-4 py-2 shadow-sm border border-[#d4af37]/50 mb-4">
+                <span className="block overflow-hidden aspect-[3.25/1] h-10 sm:h-11">
+                  <img
+                    src={ASSETS.brandLogo}
+                    alt="RUVIX CONTROL SYSTEMS"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover object-center scale-[1.24]"
+                  />
+                </span>
+              </div>
               <p className="text-sm text-slate-300 leading-relaxed">
                 {t.footer.desc}
               </p>

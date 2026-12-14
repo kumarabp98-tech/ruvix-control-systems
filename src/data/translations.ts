@@ -5,6 +5,7 @@ export const UNIT_PRICE = 5605;
 export const MRP_PRICE = 8999;
 
 export const ASSETS = {
+  brandLogo: '/assets/aistudio/1797220207445_87b60f3f.png',
   controllerHero: '/assets/aistudio/1797188987585_e1a5995f.png',
   industrialInternals: '/src/assets/images/ruvix_industrial_internals_1797181440036.jpg',
   completeKit: '/assets/aistudio/1797188987585_e1a5995f.png',

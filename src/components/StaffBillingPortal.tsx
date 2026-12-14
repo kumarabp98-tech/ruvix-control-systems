@@ -141,17 +141,113 @@ async function loadCroppedLogoDataUrl(): Promise<string | null> {
   }
 }
 
+const STAFF_SESSION_KEY = 'ruvix_staff_session';
+const EXPECTED_USER_HASH =
+  '151dbebdce15cb0b29815b155c1d0bf0d384a7f7b411630a6d876ecaad08bce6';
+const EXPECTED_PASS_HASH =
+  '1d7bbe5d36083b6df77d2c9251738ad333950e5067c97c9183e60bd1a7bfcefc';
+
+// Pure synchronous UTF-8 SHA-256 (works on HTTP/HTTPS/iframes with zero network calls)
+function sha256Hex(message: string): string {
+  const bytes = new TextEncoder().encode(message);
+  const K = [
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+  ];
+  let h0 = 0x6a09e667;
+  let h1 = 0xbb67ae85;
+  let h2 = 0x3c6ef372;
+  let h3 = 0xa54ff53a;
+  let h4 = 0x510e527f;
+  let h5 = 0x9b05688c;
+  let h6 = 0x1f83d9ab;
+  let h7 = 0x5be0cd19;
+
+  const bitLen = bytes.length * 8;
+  const paddedLen = Math.ceil((bytes.length + 9) / 64) * 64;
+  const padded = new Uint8Array(paddedLen);
+  padded.set(bytes);
+  padded[bytes.length] = 0x80;
+  const view = new DataView(padded.buffer);
+  view.setUint32(paddedLen - 8, Math.floor(bitLen / 0x100000000), false);
+  view.setUint32(paddedLen - 4, bitLen >>> 0, false);
+
+  const w = new Uint32Array(64);
+  for (let offset = 0; offset < paddedLen; offset += 64) {
+    for (let i = 0; i < 16; i++) {
+      w[i] = view.getUint32(offset + i * 4, false);
+    }
+    for (let i = 16; i < 64; i++) {
+      const s0 = ((w[i - 15] >>> 7) | (w[i - 15] << 25)) ^ ((w[i - 15] >>> 18) | (w[i - 15] << 14)) ^ (w[i - 15] >>> 3);
+      const s1 = ((w[i - 2] >>> 17) | (w[i - 2] << 15)) ^ ((w[i - 2] >>> 19) | (w[i - 2] << 13)) ^ (w[i - 2] >>> 10);
+      w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+    }
+
+    let a = h0;
+    let b = h1;
+    let c = h2;
+    let d = h3;
+    let e = h4;
+    let f = h5;
+    let g = h6;
+    let h = h7;
+
+    for (let i = 0; i < 64; i++) {
+      const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+      const ch = (e & f) ^ (~e & g);
+      const temp1 = (h + S1 + ch + K[i] + w[i]) >>> 0;
+      const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+      const maj = (a & b) ^ (a & c) ^ (b & c);
+      const temp2 = (S0 + maj) >>> 0;
+
+      h = g;
+      g = f;
+      f = e;
+      e = (d + temp1) >>> 0;
+      d = c;
+      c = b;
+      b = a;
+      a = (temp1 + temp2) >>> 0;
+    }
+
+    h0 = (h0 + a) >>> 0;
+    h1 = (h1 + b) >>> 0;
+    h2 = (h2 + c) >>> 0;
+    h3 = (h3 + d) >>> 0;
+    h4 = (h4 + e) >>> 0;
+    h5 = (h5 + f) >>> 0;
+    h6 = (h6 + g) >>> 0;
+    h7 = (h7 + h) >>> 0;
+  }
+
+  return [h0, h1, h2, h3, h4, h5, h6, h7]
+    .map((n) => n.toString(16).padStart(8, '0'))
+    .join('');
+}
+
+function readSavedStaffSession(): string | null {
+  try {
+    return sessionStorage.getItem(STAFF_SESSION_KEY);
+  } catch {
+    return null;
+  }
+}
+
 export function StaffBillingPortal({ onBackToSite }: StaffBillingPortalProps) {
-  // Server-verified Bearer token kept strictly in React state memory (never localStorage)
-  const [authToken, setAuthToken] = useState<string | null>(null);
-  const [staffUser, setStaffUser] = useState<string>('');
+  // Pure client-side session persisted in sessionStorage so staff stay signed in while billing
+  const [staffUser, setStaffUser] = useState<string | null>(() => readSavedStaffSession());
 
   // Login form state
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loginError, setLoginError] = useState('');
-  const [isLoggingIn, setIsLoggingIn] = useState(false);
 
   // Billing dashboard state
   const [gstMode, setGstMode] = useState<GstMode>('with_gst');
@@ -179,49 +275,42 @@ export function StaffBillingPortal({ onBackToSite }: StaffBillingPortalProps) {
   const branchInfo =
     BRANCHES.find((b) => b.cityEn === branch) ?? BRANCHES[0];
 
-  async function handleLoginSubmit(e: FormEvent) {
+  function handleLoginSubmit(e: FormEvent) {
     e.preventDefault();
-    if (!username.trim() || !password) {
+    const trimmedUser = username.trim();
+    if (!trimmedUser || !password) {
       setLoginError('Please enter both Username and Password.');
       return;
     }
 
-    setIsLoggingIn(true);
-    setLoginError('');
-    try {
-      const res = await fetch('/api/staff/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username: username.trim(), password }),
-      });
-      const data = await res.json();
-      if (!res.ok || !data?.ok || !data?.token) {
-        setLoginError(data?.error || 'Invalid username or password.');
-        return;
-      }
-      setAuthToken(data.token);
-      setStaffUser(data.username || username.trim());
-      setPassword('');
-    } catch {
-      setLoginError('Unable to reach authentication server. Please try again.');
-    } finally {
-      setIsLoggingIn(false);
+    const userValid = sha256Hex(`ruvix_u_v1:${trimmedUser}`) === EXPECTED_USER_HASH;
+    const passValid = sha256Hex(`ruvix_p_v1:${password}`) === EXPECTED_PASS_HASH;
+
+    if (!userValid || !passValid) {
+      setLoginError('Invalid username or password. Please check your credentials and try again.');
+      return;
     }
+
+    try {
+      sessionStorage.setItem(STAFF_SESSION_KEY, trimmedUser);
+    } catch {
+      // Ignore storage errors in restricted private browsing modes
+    }
+    setStaffUser(trimmedUser);
+    setPassword('');
+    setLoginError('');
   }
 
-  async function handleLogout() {
-    const token = authToken;
-    setAuthToken(null);
-    setStaffUser('');
+  function handleLogout() {
+    try {
+      sessionStorage.removeItem(STAFF_SESSION_KEY);
+    } catch {
+      // Ignore storage errors
+    }
+    setStaffUser(null);
     setUsername('');
     setPassword('');
     setLoginError('');
-    if (token) {
-      void fetch('/api/staff/logout', {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${token}` },
-      }).catch(() => {});
-    }
   }
 
   function handlePrint() {
@@ -471,7 +560,7 @@ export function StaffBillingPortal({ onBackToSite }: StaffBillingPortalProps) {
   }
 
   // LOGIN GATE
-  if (!authToken) {
+  if (!staffUser) {
     return (
       <div className="min-h-screen bg-[#0a192f] text-white flex flex-col items-center justify-center px-4 py-12">
         <div className="w-full max-w-md bg-[#112240] border-2 border-[#d4af37]/70 rounded-3xl p-7 sm:p-8 shadow-2xl">
@@ -556,10 +645,9 @@ export function StaffBillingPortal({ onBackToSite }: StaffBillingPortalProps) {
 
             <button
               type="submit"
-              disabled={isLoggingIn}
-              className="w-full py-3 px-5 rounded-xl bg-[#d4af37] hover:bg-[#c59f2c] disabled:opacity-60 text-[#0a192f] font-extrabold text-sm transition-colors cursor-pointer"
+              className="w-full py-3 px-5 rounded-xl bg-[#d4af37] hover:bg-[#c59f2c] text-[#0a192f] font-extrabold text-sm transition-colors cursor-pointer"
             >
-              {isLoggingIn ? 'Verifying...' : 'Sign In to Billing Dashboard'}
+              Sign In to Billing Dashboard
             </button>
           </form>
 

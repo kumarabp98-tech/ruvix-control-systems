@@ -15,8 +15,8 @@ export const BRANCHES = [
   {
     cityEn: 'Mysuru',
     cityKn: 'ಮೈಸೂರು',
-    roleEn: 'Mfg & Sales',
-    roleKn: 'ತಯಾರಿಕೆ & ಸೇಲ್ಸ್',
+    roleEn: 'Branch',
+    roleKn: 'ಶಾಖೆ',
     phoneDisplay: '6363394224',
     phoneIntl: '+91 6363394224',
     telHref: 'tel:+916363394224',
@@ -60,7 +60,7 @@ export const ORDER_BRANCHES: readonly OrderBranchOption[] = [
     labelKn: 'ಮೈಸೂರು ಶಾಖೆ',
     waNumber: '916363394224',
     phoneIntl: '+91 6363394224',
-    deskEn: 'Mysuru Head Office & Mfg',
+    deskEn: 'Mysuru Head Office',
     deskKn: 'ಮೈಸೂರು ಮುಖ್ಯ ಕಚೇರಿ',
   },
   {
@@ -120,7 +120,7 @@ export const CONTENT = {
       { label: 'Surge Handling', value: '25–30A Industrial Contactor' },
       { label: 'Protection Rating', value: 'IP65 Waterproof Box' },
       { label: 'Sensor Safety', value: 'Low-Voltage DC (Zero AC)' },
-      { label: 'Warranty Cover', value: '1-Yr Unit / 6-Mo Floats' },
+      { label: 'Assured Service', value: '1-Year Assured Service' },
     ],
     boxSection: {
       kicker: 'Complete Ready-to-Install Kit',
@@ -136,9 +136,10 @@ export const CONTENT = {
       ],
       warrantyTitle: 'Built Like a Tank — Buy Once, Relax for Years!',
       warrantyDesc:
-        'Unlike low-quality local circuit boards that burn out within months, RUVIX uses an industrial-grade power contactor, Omron control relay, and Mean Well power supply for years of trouble-free performance.',
-      warrantyChip: '1-Year Replacement Warranty · Lifetime Service Support',
-      internalsCaption: 'Inside the enclosure: DIN-rail power contactor, industrial control relay, and regulated power supply.',
+        'Unlike low-quality local circuit boards that burn out within months, RUVIX is engineered with heavy-duty industrial-grade durability to withstand daily pump loads and deliver years of trouble-free performance.',
+      warrantyChip:
+        '1-Year Assured Service · 1-Year Warranty on Controller Unit & 6-Month Warranty on Float Switches (Manufacturing defects only)',
+      internalsCaption: 'Industrial-grade internal engineering built for continuous daily operation and long-term reliability.',
     },
     sim: {
       kicker: 'Interactive Panel Preview',
@@ -154,14 +155,14 @@ export const CONTENT = {
         manual: 'Manual Bypass',
       },
       states: {
-        filling: '1. Tank Low & Sump Full (Auto Filling)',
+        filling: '1. Tank Empty & Sump OK (Normal Pumping)',
         full: '2. Overhead Tank Full (Auto Stop)',
         dry: '3. Sump Empty (Dry-Run Protection)',
       },
       readouts: {
-        tankNeedsWater: 'Needs Water (ON)',
-        tankFull: 'Tank Full (OFF)',
-        sumpAvailable: 'Water Available (ON)',
+        tankEmpty: 'Tank Empty (Low)',
+        tankFull: 'Water Available (Full)',
+        sumpAvailable: 'Water Available (OK)',
         sumpEmpty: 'Sump Empty (OFF)',
         motorRunning: 'Pump Running (ON)',
         motorStopped: 'Auto Stopped (OFF)',
@@ -284,7 +285,7 @@ export const CONTENT = {
         },
         {
           q: 'Is there any electric shock risk in the overhead tank or sump?',
-          a: 'Zero risk. No 230V AC mains electricity ever enters your water tanks. The sealed float switches operate exclusively on an isolated, shock-proof low-voltage DC circuit powered by a regulated Mean Well supply.',
+          a: 'Zero risk. No 230V AC mains electricity ever enters your water tanks. The sealed float switches operate exclusively on an isolated, shock-proof low-voltage DC safety circuit.',
         },
         {
           q: 'Is it compatible with borewell and monoblock pumps up to 1.5 HP?',
@@ -404,7 +405,7 @@ export const CONTENT = {
       { label: 'ಸರ್ಜ್ ತಡೆದುಕೊಳ್ಳುವಿಕೆ', value: '25–30A ಇಂಡಸ್ಟ್ರಿಯಲ್ ಕಾಂಟ್ಯಾಕ್ಟರ್' },
       { label: 'ರಕ್ಷಣಾ ದರ್ಜೆ', value: 'IP65 ವಾಟರ್‌ಪ್ರೂಫ್ ಬಾಕ್ಸ್' },
       { label: 'ಸೆನ್ಸರ್ ಸುರಕ್ಷತೆ', value: 'ಲೋ-ವೋಲ್ಟೇಜ್ DC (AC ಶೂನ್ಯ)' },
-      { label: 'ವಾರಂಟಿ ಕವರ್', value: '1 ವರ್ಷ ಯೂನಿಟ್ / 6 ತಿಂಗಳು ಫ್ಲೋಟ್' },
+      { label: 'ಖಚಿತ ಸರ್ವಿಸ್', value: '1 ವರ್ಷದ ಖಚಿತ ಸರ್ವಿಸ್' },
     ],
     boxSection: {
       kicker: 'ಅಳವಡಿಕೆಗೆ ಸಿದ್ಧವಿರುವ ಸಂಪೂರ್ಣ ಪ್ಯಾಕೇಜ್',
@@ -420,9 +421,10 @@ export const CONTENT = {
       ],
       warrantyTitle: 'ಒಮ್ಮೆ ಅಳವಡಿಸಿ, ವರ್ಷಗಟ್ಟಲೆ ನಿಶ್ಚಿಂತೆಯಿಂದ ಇರಿ — ಅಸಲಿ ಇಂಡಸ್ಟ್ರಿಯಲ್ ಕ್ವಾಲಿಟಿ!',
       warrantyDesc:
-        'ಕೆಲವೇ ತಿಂಗಳಲ್ಲಿ ಸುಟ್ಟುಹೋಗುವ ಕಡಿಮೆ ಗುಣಮಟ್ಟದ ಬೋರ್ಡ್‌ಗಳಂತಲ್ಲ! ರುವಿಕ್ಸ್‌ನಲ್ಲಿ ಅಸಲಿ ಇಂಡಸ್ಟ್ರಿಯಲ್ ಪವರ್ ಕಾಂಟ್ಯಾಕ್ಟರ್, ಓಮ್ರಾನ್ ರಿಲೇ ಮತ್ತು ಮೀನ್ ವೆಲ್ ಪವರ್ ಸಪ್ಲೈ ಬಳಸಿರುವುದರಿಂದ ವರ್ಷಗಟ್ಟಲೆ ಯಾವುದೇ ತೊಂದರೆ ಇಲ್ಲದೆ ಬಾಳಿಕೆ ಬರುತ್ತದೆ.',
-      warrantyChip: '1 ವರ್ಷದ ಕಂಪನಿ ವಾರಂಟಿ · ಜೀವಿತಾವಧಿ ಸರ್ವಿಸ್ ಸಪೋರ್ಟ್',
-      internalsCaption: 'ಒಳಭಾಗದ ರಚನೆ: DIN-ರೈಲ್ ಪವರ್ ಕಾಂಟ್ಯಾಕ್ಟರ್, ಇಂಡಸ್ಟ್ರಿಯಲ್ ರಿಲೇ ಮತ್ತು ಪವರ್ ಸಪ್ಲೈ.',
+        'ಕೆಲವೇ ತಿಂಗಳಲ್ಲಿ ಸುಟ್ಟುಹೋಗುವ ಕಡಿಮೆ ಗುಣಮಟ್ಟದ ಬೋರ್ಡ್‌ಗಳಂತಲ್ಲ! ರುವಿಕ್ಸ್ ಅನ್ನು ಹೆವಿ-ಡ್ಯೂಟಿ ಇಂಡಸ್ಟ್ರಿಯಲ್ ದರ್ಜೆಯ ಬಾಳಿಕೆಯೊಂದಿಗೆ ರೂಪಿಸಲಾಗಿದ್ದು, ಪ್ರತಿದಿನದ ಪಂಪ್ ಲೋಡ್ ಅನ್ನು ಸುಲಭವಾಗಿ ತಡೆದುಕೊಂಡು ವರ್ಷಗಟ್ಟಲೆ ಯಾವುದೇ ತೊಂದರೆ ಇಲ್ಲದೆ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ.',
+      warrantyChip:
+        '1 ವರ್ಷದ ಖಚಿತ ಸರ್ವಿಸ್ · ಕಂಟ್ರೋಲರ್ ಯೂನಿಟ್‌ಗೆ 1 ವರ್ಷದ ವಾರಂಟಿ & ಫ್ಲೋಟ್ ಸ್ವಿಚ್‌ಗಳಿಗೆ 6 ತಿಂಗಳ ವಾರಂಟಿ (ತಯಾರಿಕಾ ದೋಷಗಳಿಗೆ ಮಾತ್ರ)',
+      internalsCaption: 'ನಿರಂತರ ದೈನಂದಿನ ಬಳಕೆ ಮತ್ತು ದೀರ್ಘಕಾಲದ ವಿಶ್ವಾಸಾರ್ಹತೆಗಾಗಿ ರೂಪಿಸಲಾದ ಇಂಡಸ್ಟ್ರಿಯಲ್ ದರ್ಜೆಯ ವಿನ್ಯಾಸ.',
     },
     sim: {
       kicker: 'ಲೈವ್ ಪ್ಯಾನೆಲ್ ಡೆಮೊ',
@@ -438,14 +440,14 @@ export const CONTENT = {
         manual: 'ಮ್ಯಾನುವಲ್ ಬೈಪಾಸ್',
       },
       states: {
-        filling: '1. ಟ್ಯಾಂಕ್ ಖಾಲಿ & ಸಂಪ್ ಭರ್ತಿ (ಮೋಟರ್ ಆನ್)',
+        filling: '1. ಟ್ಯಾಂಕ್ ಖಾಲಿ & ಸಂಪ್ ಭರ್ತಿ (ಪಂಪಿಂಗ್ ಆನ್)',
         full: '2. ಟ್ಯಾಂಕ್ ತುಂಬಿದೆ (ಆಟೋ ಆಫ್)',
         dry: '3. ಸಂಪ್ ಖಾಲಿ (ಡ್ರೈ-ರನ್ ರಕ್ಷಣೆ)',
       },
       readouts: {
-        tankNeedsWater: 'ನೀರು ಬೇಕಿದೆ (ON)',
-        tankFull: 'ಟ್ಯಾಂಕ್ ತುಂಬಿದೆ (OFF)',
-        sumpAvailable: 'ನೀರು ಇದೆ (ON)',
+        tankEmpty: 'ಟ್ಯಾಂಕ್ ಖಾಲಿ (ಕಡಿಮೆ)',
+        tankFull: 'ನೀರು ಇದೆ (ಟ್ಯಾಂಕ್ ಭರ್ತಿ)',
+        sumpAvailable: 'ನೀರು ಇದೆ (OK)',
         sumpEmpty: 'ಸಂಪ್ ಖಾಲಿ (OFF)',
         motorRunning: 'ಮೋಟರ್ ಚಾಲನೆಯಲ್ಲಿದೆ (ON)',
         motorStopped: 'ಆಟೋ ಆಫ್ ಆಗಿದೆ (OFF)',
@@ -568,7 +570,7 @@ export const CONTENT = {
         },
         {
           q: 'ನೀರಿನ ಟ್ಯಾಂಕ್ ಅಥವಾ ಸಂಪ್‌ನಲ್ಲಿ ಶಾಕ್ ಹೊಡೆಯುವ ಭಯ ಇದೆಯೇ?',
-          a: 'ಖಂಡಿತ ಇಲ್ಲ — 100% ಶಾಕ್-ಪ್ರೂಫ್. ಟ್ಯಾಂಕ್ ಅಥವಾ ಸಂಪ್‌ಗೆ ಯಾವುದೇ 230V AC ಕರೆಂಟ್ ಹೋಗುವುದಿಲ್ಲ. ಸೀಲ್ಡ್ ಫ್ಲೋಟ್ ಸ್ವಿಚ್‌ಗಳು ಮೀನ್ ವೆಲ್ ಪವರ್ ಸಪ್ಲೈನ ಸುರಕ್ಷಿತ ಲೋ-ವೋಲ್ಟೇಜ್ DC ಸರ್ಕ್ಯೂಟ್‌ನಲ್ಲಿ ಮಾತ್ರ ಕೆಲಸ ಮಾಡುತ್ತವೆ.',
+          a: 'ಖಂಡಿತ ಇಲ್ಲ — 100% ಶಾಕ್-ಪ್ರೂಫ್. ಟ್ಯಾಂಕ್ ಅಥವಾ ಸಂಪ್‌ಗೆ ಯಾವುದೇ 230V AC ಕರೆಂಟ್ ಹೋಗುವುದಿಲ್ಲ. ಸೀಲ್ಡ್ ಫ್ಲೋಟ್ ಸ್ವಿಚ್‌ಗಳು ಸುರಕ್ಷಿತ ಲೋ-ವೋಲ್ಟೇಜ್ DC ಸರ್ಕ್ಯೂಟ್‌ನಲ್ಲಿ ಮಾತ್ರ ಕೆಲಸ ಮಾಡುತ್ತವೆ.',
         },
         {
           q: '1.5 HP ವರೆಗಿನ ಬೋರ್‌ವೆಲ್ ಮತ್ತು ಮೋನೋಬ್ಲಾಕ್ ಪಂಪ್‌ಗಳಿಗೆ ಇದು ಸೂಕ್ತವೇ?',

@@ -13,7 +13,11 @@ export function LedPanelSimulator({ lang }: LedPanelSimulatorProps) {
   const [hardwareMode, setHardwareMode] = useState<HardwareMode>('auto');
   const t = CONTENT[lang].sim;
 
-  const tankNeedsWater = condition === 'filling' || condition === 'dry';
+  // Real hardware logic:
+  // - TANK Blue LED ON when Tank is Full (water available), OFF when Tank is Empty (low)
+  // - SUMP Blue LED ON when Sump has water (OK), OFF when Sump is Empty
+  // - MOTOR Green LED ON (in Auto) ONLY when Tank is Empty (LED OFF) AND Sump has Water (LED ON)
+  const tankHasWater = condition === 'full';
   const sumpHasWater = condition === 'filling' || condition === 'full';
 
   const motorOn =
@@ -21,9 +25,9 @@ export function LedPanelSimulator({ lang }: LedPanelSimulatorProps) {
       ? true
       : hardwareMode === 'off'
         ? false
-        : tankNeedsWater && sumpHasWater;
+        : !tankHasWater && sumpHasWater;
 
-  const tankText = tankNeedsWater ? t.readouts.tankNeedsWater : t.readouts.tankFull;
+  const tankText = tankHasWater ? t.readouts.tankFull : t.readouts.tankEmpty;
   const sumpText = sumpHasWater ? t.readouts.sumpAvailable : t.readouts.sumpEmpty;
 
   let motorText: string = t.readouts.motorStopped;
@@ -95,11 +99,11 @@ export function LedPanelSimulator({ lang }: LedPanelSimulatorProps) {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-              {/* Tank LED */}
+              {/* Tank LED: ON (Glowing Blue) when Tank Full, OFF (Dim/Grey) when Tank Empty */}
               <div className="bg-[#0a192f] rounded-xl p-4 border border-slate-700/80 text-center flex flex-col items-center">
                 <div
                   className={`w-8 h-8 rounded-full mb-3 transition-all duration-200 ${
-                    tankNeedsWater ? 'led-blue-on' : 'led-off'
+                    tankHasWater ? 'led-blue-on' : 'led-off'
                   }`}
                   aria-hidden="true"
                 />
@@ -108,14 +112,14 @@ export function LedPanelSimulator({ lang }: LedPanelSimulatorProps) {
                 </span>
                 <span
                   className={`text-xs font-mono mt-1.5 font-medium ${
-                    tankNeedsWater ? 'text-[#38bdf8]' : 'text-slate-400'
+                    tankHasWater ? 'text-[#38bdf8]' : 'text-slate-400'
                   }`}
                 >
                   {tankText}
                 </span>
               </div>
 
-              {/* Sump LED */}
+              {/* Sump LED: ON (Glowing Blue) when Sump has water, OFF (Dim/Grey) when Sump Empty */}
               <div className="bg-[#0a192f] rounded-xl p-4 border border-slate-700/80 text-center flex flex-col items-center">
                 <div
                   className={`w-8 h-8 rounded-full mb-3 transition-all duration-200 ${
@@ -128,7 +132,7 @@ export function LedPanelSimulator({ lang }: LedPanelSimulatorProps) {
                 </span>
                 <span
                   className={`text-xs font-mono mt-1.5 font-medium ${
-                    sumpHasWater ? 'text-[#38bdf8]' : 'text-amber-400'
+                    sumpHasWater ? 'text-[#38bdf8]' : 'text-slate-400'
                   }`}
                 >
                   {sumpText}

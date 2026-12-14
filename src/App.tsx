@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState, type MouseEvent } from 'react';
 import {
   Check,
   Droplets,
@@ -25,12 +25,49 @@ import { ReviewsSection } from './components/ReviewsSection';
 import { WiringAndFaqSection } from './components/WiringAndFaqSection';
 import { ReferralSection } from './components/ReferralSection';
 import { OrderAndWarrantySection } from './components/OrderAndWarrantySection';
+import { StaffBillingPortal } from './components/StaffBillingPortal';
 
 const FEATURE_ICONS = [Zap, Factory, ToggleRight, Droplets] as const;
+
+function isBillPath(pathname: string): boolean {
+  return /^\/bill\/?$/i.test(pathname);
+}
 
 export default function App() {
   const [lang, setLang] = useState<Language>('en');
   const [prefilledRefCode, setPrefilledRefCode] = useState('');
+  const [showBillingPortal, setShowBillingPortal] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? isBillPath(window.location.pathname) : false
+  );
+
+  useEffect(() => {
+    function handlePopState() {
+      setShowBillingPortal(isBillPath(window.location.pathname));
+    }
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  function handleOpenBilling(e: MouseEvent<HTMLAnchorElement>) {
+    e.preventDefault();
+    if (typeof window !== 'undefined' && !isBillPath(window.location.pathname)) {
+      window.history.pushState({}, '', '/bill');
+    }
+    setShowBillingPortal(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function handleExitBilling() {
+    if (typeof window !== 'undefined' && isBillPath(window.location.pathname)) {
+      window.history.pushState({}, '', '/');
+    }
+    setShowBillingPortal(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  if (showBillingPortal) {
+    return <StaffBillingPortal onBackToSite={handleExitBilling} />;
+  }
 
   const t = CONTENT[lang];
 
@@ -316,8 +353,8 @@ export default function App() {
               <div className="aspect-[4/3] w-full overflow-hidden border-b border-[#d4af37]/30 relative">
                 <ResilientImage
                   src={ASSETS.industrialInternals}
-                  alt="Inside RUVIX controller showing industrial DIN-rail power contactor, Omron control relay, and Mean Well power supply"
-                  fallbackTitle="Industrial Power Contactor, Omron Relay & Mean Well PSU"
+                  alt="RUVIX industrial-grade durability and precision electrical engineering"
+                  fallbackTitle="RUVIX Heavy-Duty Industrial Reliability"
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0a192f] via-[#0a192f]/60 to-transparent p-4 pt-8">
@@ -479,9 +516,19 @@ export default function App() {
             </div>
           </div>
 
-          <p className="text-center text-xs text-slate-400 pt-6 pb-10 sm:pb-4">
-            {t.footer.copyright}
-          </p>
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-xs text-slate-400 pt-6 pb-10 sm:pb-4">
+            <span>{t.footer.copyright}</span>
+            <span aria-hidden="true" className="text-slate-600">
+              ·
+            </span>
+            <a
+              href="/bill"
+              onClick={handleOpenBilling}
+              className="text-slate-400 hover:text-[#d4af37] underline-offset-4 hover:underline transition-colors"
+            >
+              Staff Login
+            </a>
+          </div>
         </div>
       </footer>
 

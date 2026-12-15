@@ -6,6 +6,7 @@ import {
   Copy,
   ExternalLink,
   MapPin,
+  MessageCircle,
   Minus,
   Plus,
   ShieldCheck,
@@ -14,6 +15,7 @@ import {
   COMPANY_WA,
   CONTENT,
   ORDER_BRANCHES,
+  SUPPORT_WA,
   UNIT_PRICE,
   type Language,
   type OrderBranchId,
@@ -566,7 +568,6 @@ export function OrderAndWarrantySection({
             {/* Clear Warranty Coverage Note */}
             <div className="mb-5 bg-[#fdfbf7] border border-[#e6d5b8] rounded-xl p-3.5 text-xs leading-relaxed">
               <p className="font-bold text-[#0a192f]">{tw.coverageNote}</p>
-              <p className="text-slate-600 mt-1 tabular-nums">{tw.routingNote}</p>
             </div>
 
             {!warMessage ? (
@@ -706,6 +707,34 @@ export function OrderAndWarrantySection({
                 </button>
               </div>
             )}
+          </div>
+
+          <div className="mt-5 pt-4 border-t border-slate-200 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-600">
+            <MessageCircle className="w-3.5 h-3.5 text-[#059669] shrink-0" />
+            <span className="font-semibold text-[#0a192f]">{tw.helpLabel}</span>
+            <span className="inline-flex flex-wrap items-center gap-x-1.5 font-mono tabular-nums">
+              <a
+                href={`https://wa.me/${SUPPORT_WA}?text=${encodeURIComponent(
+                  'Hello RUVIX Control Systems! I need help with my 1-Year Product Warranty.'
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#059669] hover:underline underline-offset-2"
+              >
+                +91 8884044448
+              </a>
+              <span className="text-slate-400">/</span>
+              <a
+                href={`https://wa.me/${COMPANY_WA}?text=${encodeURIComponent(
+                  'Hello RUVIX Control Systems! I need help with my 1-Year Product Warranty.'
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#059669] hover:underline underline-offset-2"
+              >
+                +91 6363394224
+              </a>
+            </span>
           </div>
         </div>
       </div>

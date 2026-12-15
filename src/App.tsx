@@ -5,6 +5,7 @@ import {
   Factory,
   Globe,
   Mail,
+  MapPin,
   MessageCircle,
   Phone,
   ShieldCheck,
@@ -16,6 +17,7 @@ import {
   BRANCHES,
   COMPANY_WA,
   CONTENT,
+  SUPPORT_WA,
   UNIT_PRICE,
   type Language,
 } from './data/translations';
@@ -462,6 +464,10 @@ export default function App() {
               <p className="text-sm text-slate-300 leading-relaxed">
                 {t.footer.desc}
               </p>
+              <p className="mt-3.5 inline-flex items-start gap-2 text-xs font-semibold text-[#f3e5ab]">
+                <MapPin className="w-3.5 h-3.5 text-[#d4af37] shrink-0 mt-0.5" />
+                <span>{t.footer.headOffice}</span>
+              </p>
             </div>
 
             <div>
@@ -501,16 +507,28 @@ export default function App() {
                     <span>ruvixcontrolsystems@gmail.com</span>
                   </a>
                 </li>
-                <li>
-                  <a
-                    href={`https://wa.me/${COMPANY_WA}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-white hover:text-[#d4af37] transition-colors tabular-nums"
-                  >
-                    <MessageCircle className="w-3.5 h-3.5 text-[#4ade80] shrink-0" />
-                    <span>{t.footer.waSupport}</span>
-                  </a>
+                <li className="flex items-start gap-2 text-white tabular-nums">
+                  <MessageCircle className="w-3.5 h-3.5 text-[#4ade80] shrink-0 mt-1" />
+                  <span className="leading-relaxed">
+                    <span>{t.footer.waSupportLabel} </span>
+                    <a
+                      href={`https://wa.me/${SUPPORT_WA}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-[#d4af37] underline-offset-2 hover:underline transition-colors whitespace-nowrap"
+                    >
+                      +91 8884044448
+                    </a>
+                    <span className="text-slate-400"> / </span>
+                    <a
+                      href={`https://wa.me/${COMPANY_WA}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-[#d4af37] underline-offset-2 hover:underline transition-colors whitespace-nowrap"
+                    >
+                      +91 6363394224
+                    </a>
+                  </span>
                 </li>
               </ul>
             </div>
@@ -534,9 +552,10 @@ export default function App() {
 
       {/* Floating Bottom-Right WhatsApp Help Button */}
       <a
-        href={`https://wa.me/${COMPANY_WA}?text=${encodeURIComponent(t.floatingWa.prefillText)}`}
+        href={`https://wa.me/${SUPPORT_WA}?text=${encodeURIComponent(t.floatingWa.prefillText)}`}
         target="_blank"
         rel="noopener noreferrer"
+        aria-label={`${t.floatingWa.label} (+91 8884044448)`}
         className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#15803d] hover:bg-[#166534] text-white font-bold text-xs sm:text-sm shadow-lg border border-white/15 transition-transform duration-150 hover:-translate-y-0.5 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#15803d]"
       >
         <MessageCircle className="w-4 h-4 shrink-0" />

@@ -1,6 +1,7 @@
 export type Language = 'en' | 'kn';
 
 export const COMPANY_WA = '916363394224';
+export const SUPPORT_WA = '918884044448';
 export const UNIT_PRICE = 5605;
 export const MRP_PRICE = 8999;
 
@@ -343,11 +344,11 @@ export const CONTENT = {
       editBtn: 'Edit Details',
     },
     warranty: {
-      kicker: 'Instant Digital Activation · Mysuru Head Office',
+      kicker: 'Instant Digital Activation',
       title: 'Register 1-Year Product Warranty',
       coverageNote:
         '1-Year Warranty on Controller Unit & 6-Month Warranty on Float Switches (Manufacturing defects only).',
-      routingNote: 'All warranty registrations are verified directly by Mysuru Head Office (+91 6363394224).',
+      helpLabel: 'Warranty Help (WhatsApp):',
       nameLabel: 'Buyer Full Name *',
       namePlaceholder: 'Enter buyer name',
       phoneLabel: 'Mobile Number *',
@@ -360,8 +361,9 @@ export const CONTENT = {
       validationErr: 'Please complete all four warranty registration fields.',
       duplicateSerialErr:
         'Already Registered! This Serial Number / Product ID has already been registered for warranty. Duplicate registration is not allowed.',
-      readyTitle: 'Warranty Activation Ready (Mysuru Head Office)',
-      readySub: 'Send this verified serial registration via WhatsApp to +91 6363394224 to activate your coverage:',
+      readyTitle: 'Warranty Activation Ready',
+      readySub:
+        'Send this verified serial registration via WhatsApp to activate your coverage (Support: +91 8884044448 / +91 6363394224):',
       sendWaBtn: 'Send Activation on WhatsApp',
       copyMsgBtn: 'Copy Registration',
       copiedMsg: 'Copied',
@@ -373,9 +375,10 @@ export const CONTENT = {
     },
     footer: {
       desc: 'Precision in Every Drop, Trust in Every Control. Industrial-grade water level automation built for Indian homes & apartments.',
+      headOffice: 'Head Office & Manufacturing: Mysuru, Karnataka',
       salesHeading: 'Sales, Service & Spares',
       careHeading: 'Customer Care',
-      waSupport: 'WhatsApp Support: +91 6363394224',
+      waSupportLabel: 'WhatsApp Support:',
       copyright: '© 2026 RUVIX CONTROL SYSTEMS. All Rights Reserved. · Made in Karnataka',
     },
   },
@@ -629,11 +632,11 @@ export const CONTENT = {
       editBtn: 'ತಿದ್ದುಪಡಿ ಮಾಡಿ',
     },
     warranty: {
-      kicker: 'ತಕ್ಷಣದ ಡಿಜಿಟಲ್ ವಾರಂಟಿ · ಮೈಸೂರು ಮುಖ್ಯ ಕಚೇರಿ',
+      kicker: 'ತಕ್ಷಣದ ಡಿಜಿಟಲ್ ವಾರಂಟಿ',
       title: '1 ವರ್ಷದ ವಾರಂಟಿ ರಿಜಿಸ್ಟರ್ ಮಾಡಿ',
       coverageNote:
         'ಕಂಟ್ರೋಲರ್ ಯೂನಿಟ್‌ಗೆ 1 ವರ್ಷದ ವಾರಂಟಿ ಮತ್ತು ಫ್ಲೋಟ್ ಸ್ವಿಚ್‌ಗಳಿಗೆ 6 ತಿಂಗಳ ವಾರಂಟಿ (ತಯಾರಿಕಾ ದೋಷಗಳಿಗೆ ಮಾತ್ರ).',
-      routingNote: 'ಎಲ್ಲಾ ವಾರಂಟಿ ನೋಂದಣಿಗಳು ಮೈಸೂರು ಮುಖ್ಯ ಕಚೇರಿಯಿಂದ (+91 6363394224) ದೃಢೀಕರಿಸಲ್ಪಡುತ್ತವೆ.',
+      helpLabel: 'ವಾರಂಟಿ ಸಹಾಯ (WhatsApp):',
       nameLabel: 'ಖರೀದಿದಾರರ ಹೆಸರು *',
       namePlaceholder: 'ಖರೀದಿದಾರರ ಹೆಸರು ನಮೂದಿಸಿ',
       phoneLabel: 'ಮೊಬೈಲ್ ನಂಬರ್ *',
@@ -646,8 +649,9 @@ export const CONTENT = {
       validationErr: 'ದಯವಿಟ್ಟು ವಾರಂಟಿಯ ಎಲ್ಲಾ ವಿವರಗಳನ್ನು ಭರ್ತಿ ಮಾಡಿ.',
       duplicateSerialErr:
         'ಈಗಾಗಲೇ ನೋಂದಾಯಿಸಲಾಗಿದೆ! ಈ ಸೀರಿಯಲ್ ನಂಬರ್ / ಪ್ರಾಡಕ್ಟ್ ID ಈಗಾಗಲೇ ವಾರಂಟಿಗಾಗಿ ನೋಂದಾಯಿಸಲ್ಪಟ್ಟಿದೆ. ಮತ್ತೊಮ್ಮೆ ನೋಂದಣಿಗೆ ಅನುಮತಿ ಇಲ್ಲ.',
-      readyTitle: 'ವಾರಂಟಿ ಆಕ್ಟಿವೇಷನ್ ಸಿದ್ಧವಾಗಿದೆ (ಮೈಸೂರು ಮುಖ್ಯ ಕಚೇರಿ)',
-      readySub: 'ವಾರಂಟಿ ಆಕ್ಟಿವೇಟ್ ಮಾಡಲು +91 6363394224 ಗೆ WhatsApp ಮೂಲಕ ಕಳುಹಿಸಿ:',
+      readyTitle: 'ವಾರಂಟಿ ಆಕ್ಟಿವೇಷನ್ ಸಿದ್ಧವಾಗಿದೆ',
+      readySub:
+        'ವಾರಂಟಿ ಆಕ್ಟಿವೇಟ್ ಮಾಡಲು WhatsApp ಮೂಲಕ ಕಳುಹಿಸಿ (ಸಹಾಯ: +91 8884044448 / +91 6363394224):',
       sendWaBtn: 'WhatsApp ಮೂಲಕ ವಾರಂಟಿ ಕಳುಹಿಸಿ',
       copyMsgBtn: 'ವಿವರ ಕಾಪಿ ಮಾಡಿ',
       copiedMsg: 'ಕಾಪಿ ಆಯಿತು',
@@ -659,9 +663,10 @@ export const CONTENT = {
     },
     footer: {
       desc: 'ಪ್ರತಿ ಹನಿಯಲ್ಲೂ ನಿಖರತೆ, ಪ್ರತಿ ನಿಯಂತ್ರಣದಲ್ಲೂ ನಂಬಿಕೆ. ಮನೆಗಳು ಮತ್ತು ಅಪಾರ್ಟ್‌ಮೆಂಟ್‌ಗಳಿಗಾಗಿ ನಿರ್ಮಿಸಲಾದ ಇಂಡಸ್ಟ್ರಿಯಲ್ ದರ್ಜೆಯ ವಾಟರ್ ಕಂಟ್ರೋಲರ್.',
+      headOffice: 'ಮುಖ್ಯ ಕಚೇರಿ ಮತ್ತು ತಯಾರಿಕಾ ಘಟಕ: ಮೈಸೂರು, ಕರ್ನಾಟಕ',
       salesHeading: 'ಸೇಲ್ಸ್, ಸರ್ವಿಸ್ & ಸ್ಪೇರ್ಸ್',
       careHeading: 'ಗ್ರಾಹಕ ಸೇವೆ',
-      waSupport: 'WhatsApp ಸಪೋರ್ಟ್: +91 6363394224',
+      waSupportLabel: 'WhatsApp ಸಪೋರ್ಟ್:',
       copyright: '© 2026 RUVIX CONTROL SYSTEMS. All Rights Reserved. · ಕರ್ನಾಟಕದ ತಯಾರಿಕೆ',
     },
   },

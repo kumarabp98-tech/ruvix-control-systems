@@ -14,11 +14,20 @@ export function LedPanelSimulator({ lang }: LedPanelSimulatorProps) {
   const t = CONTENT[lang].sim;
 
   // Real hardware logic:
-  // - TANK Blue LED ON when Tank is Full (water available), OFF when Tank is Empty (low)
-  // - SUMP Blue LED ON when Sump has water (OK), OFF when Sump is Empty
-  // - MOTOR Green LED ON (in Auto) ONLY when Tank is Empty (LED OFF) AND Sump has Water (LED ON)
+  // - Auto Mode:
+  //     Tank Blue LED ON when Tank is Full (water available), OFF when Tank is Empty (low)
+  //     Sump Blue LED ON when Sump has water (OK), OFF when Sump is Empty
+  //     Motor Green LED ON ONLY when Tank is Empty AND Sump has Water
+  // - Manual / Bypass Mode:
+  //     Water pumps directly from Sump to Tank and Tank is filled/full -> ALL 3 LEDs glow ON:
+  //     Tank Blue LED ON ("Water Available (OK)"), Sump Blue LED ON ("Water Available (OK)"), Motor Green LED ON
+  // - OFF Mode:
+  //     Motor turns OFF ("Motor OFF"), while Tank & Sump LEDs accurately display "Water Available (OK)" if water is present
   const tankHasWater = condition === 'full';
   const sumpHasWater = condition === 'filling' || condition === 'full';
+
+  const tankLedOn = hardwareMode === 'manual' ? true : tankHasWater;
+  const sumpLedOn = hardwareMode === 'manual' ? true : sumpHasWater;
 
   const motorOn =
     hardwareMode === 'manual'
@@ -27,8 +36,18 @@ export function LedPanelSimulator({ lang }: LedPanelSimulatorProps) {
         ? false
         : !tankHasWater && sumpHasWater;
 
-  const tankText = tankHasWater ? t.readouts.tankFull : t.readouts.tankEmpty;
-  const sumpText = sumpHasWater ? t.readouts.sumpAvailable : t.readouts.sumpEmpty;
+  const tankText =
+    hardwareMode === 'manual'
+      ? t.readouts.waterAvailableOk
+      : hardwareMode === 'off'
+        ? tankLedOn
+          ? t.readouts.waterAvailableOk
+          : t.readouts.tankEmpty
+        : tankLedOn
+          ? t.readouts.tankFull
+          : t.readouts.tankEmpty;
+
+  const sumpText = sumpLedOn ? t.readouts.sumpAvailable : t.readouts.sumpEmpty;
 
   let motorText: string = t.readouts.motorStopped;
   if (hardwareMode === 'manual') {
@@ -43,8 +62,8 @@ export function LedPanelSimulator({ lang }: LedPanelSimulatorProps) {
     motorText = t.readouts.motorStopped;
   }
 
-  const tankWaterHeight = condition === 'full' ? 74 : 26;
-  const sumpWaterHeight = sumpHasWater ? 70 : 12;
+  const tankWaterHeight = tankLedOn ? 74 : 26;
+  const sumpWaterHeight = sumpLedOn ? 70 : 12;
 
   return (
     <section id="demo" className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
@@ -94,16 +113,16 @@ export function LedPanelSimulator({ lang }: LedPanelSimulatorProps) {
                 RUVIX CONTROL PANEL
               </span>
               <span className="font-mono text-xs text-slate-400">
-                1.5 HP · IP65 · 24V DC SENSE
+                1.5 HP · IP65 · 12V SAFE SENSORS
               </span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-              {/* Tank LED: ON (Glowing Blue) when Tank Full, OFF (Dim/Grey) when Tank Empty */}
+              {/* Tank LED: ON (Glowing Blue) when Tank has water or in Manual Bypass, OFF (Dim/Grey) when Tank Empty */}
               <div className="bg-[#0a192f] rounded-xl p-4 border border-slate-700/80 text-center flex flex-col items-center">
                 <div
                   className={`w-8 h-8 rounded-full mb-3 transition-all duration-200 ${
-                    tankHasWater ? 'led-blue-on' : 'led-off'
+                    tankLedOn ? 'led-blue-on' : 'led-off'
                   }`}
                   aria-hidden="true"
                 />
@@ -112,18 +131,18 @@ export function LedPanelSimulator({ lang }: LedPanelSimulatorProps) {
                 </span>
                 <span
                   className={`text-xs font-mono mt-1.5 font-medium ${
-                    tankHasWater ? 'text-[#38bdf8]' : 'text-slate-400'
+                    tankLedOn ? 'text-[#38bdf8]' : 'text-slate-400'
                   }`}
                 >
                   {tankText}
                 </span>
               </div>
 
-              {/* Sump LED: ON (Glowing Blue) when Sump has water, OFF (Dim/Grey) when Sump Empty */}
+              {/* Sump LED: ON (Glowing Blue) when Sump has water or in Manual Bypass, OFF (Dim/Grey) when Sump Empty */}
               <div className="bg-[#0a192f] rounded-xl p-4 border border-slate-700/80 text-center flex flex-col items-center">
                 <div
                   className={`w-8 h-8 rounded-full mb-3 transition-all duration-200 ${
-                    sumpHasWater ? 'led-blue-on' : 'led-off'
+                    sumpLedOn ? 'led-blue-on' : 'led-off'
                   }`}
                   aria-hidden="true"
                 />
@@ -132,7 +151,7 @@ export function LedPanelSimulator({ lang }: LedPanelSimulatorProps) {
                 </span>
                 <span
                   className={`text-xs font-mono mt-1.5 font-medium ${
-                    sumpHasWater ? 'text-[#38bdf8]' : 'text-slate-400'
+                    sumpLedOn ? 'text-[#38bdf8]' : 'text-slate-400'
                   }`}
                 >
                   {sumpText}
@@ -255,14 +274,14 @@ export function LedPanelSimulator({ lang }: LedPanelSimulatorProps) {
                   width="88"
                   height={sumpWaterHeight}
                   rx="5"
-                  fill={sumpHasWater ? '#0284c7' : '#b45309'}
-                  fillOpacity={sumpHasWater ? '0.65' : '0.4'}
+                  fill={sumpLedOn ? '#0284c7' : '#b45309'}
+                  fillOpacity={sumpLedOn ? '0.65' : '0.4'}
                   className="transition-all duration-300"
                 />
                 {/* Sump Float Switch */}
                 <rect
                   x="58"
-                  y={sumpHasWater ? 132 : 174}
+                  y={sumpLedOn ? 132 : 174}
                   width="18"
                   height="10"
                   rx="3"
@@ -319,7 +338,7 @@ export function LedPanelSimulator({ lang }: LedPanelSimulatorProps) {
                 {/* Tank Float Switch */}
                 <rect
                   x="270"
-                  y={condition === 'full' ? 42 : 82}
+                  y={tankLedOn ? 42 : 82}
                   width="18"
                   height="10"
                   rx="3"

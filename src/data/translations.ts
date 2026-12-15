@@ -108,7 +108,7 @@ export const CONTENT = {
       heritage: 'Mysuru Craft · Hoysala Durability · Bengaluru Tech',
       title: 'RUVIX Smart Automatic Water Level Controller',
       tagline: '“Precision in Every Drop, Trust in Every Control”',
-      desc: 'Complete Sump + Overhead Tank automation up to 1.5 HP Single-Phase pumps. 100% Shock-proof sensors, heavy-duty industrial contactor & relay build — zero cheap motherboards!',
+      desc: 'Complete Sump + Overhead Tank automation up to 1.5 HP Single-Phase pumps. 100% Shock-proof 12V Low-Voltage Safe Sensors and Heavy Industrial Material Used for Controller Build — zero cheap motherboards!',
       discountLabel: 'Special Launch Offer · 38% Off',
       mrpLabel: 'MRP ₹8,999',
       allInclusive: 'All-Inclusive Price · Free Delivery Across Karnataka',
@@ -117,9 +117,9 @@ export const CONTENT = {
     },
     specs: [
       { label: 'Pump Support', value: 'Up to 1.5 HP (1-Phase)' },
-      { label: 'Surge Handling', value: '25–30A Industrial Contactor' },
+      { label: 'Build Quality', value: 'Heavy Industrial Material Used for Controller Build' },
       { label: 'Protection Rating', value: 'IP65 Waterproof Box' },
-      { label: 'Sensor Safety', value: 'Low-Voltage DC (Zero AC)' },
+      { label: 'Sensor Safety', value: '12V Low-Voltage Safe Sensors' },
       { label: 'Assured Service', value: '1-Year Assured Service' },
     ],
     boxSection: {
@@ -162,12 +162,13 @@ export const CONTENT = {
       readouts: {
         tankEmpty: 'Tank Empty (Low)',
         tankFull: 'Water Available (Full)',
+        waterAvailableOk: 'Water Available (OK)',
         sumpAvailable: 'Water Available (OK)',
-        sumpEmpty: 'Sump Empty (OFF)',
+        sumpEmpty: 'Sump Empty',
         motorRunning: 'Pump Running (ON)',
         motorStopped: 'Auto Stopped (OFF)',
-        motorProtected: 'Dry-Run Protected (OFF)',
-        motorManualOff: 'Switched OFF Manually',
+        motorProtected: 'Motor Not Working (Sump Empty / Dry-Run Protection)',
+        motorManualOff: 'Motor OFF',
         motorManualOn: 'Manual Bypass Active (ON)',
       },
       diagram: {
@@ -185,12 +186,12 @@ export const CONTENT = {
         {
           num: '01.',
           title: '100% Shock-Proof Safety',
-          desc: 'Zero AC voltage enters your water tank or sump. Safe low-voltage DC sensor circuit protects your entire family.',
+          desc: 'Zero AC voltage enters your water tank or sump. 12V Low-Voltage Safe Sensors (12 Volts) protect your entire family.',
         },
         {
           num: '02.',
-          title: 'Heavy Industrial Contactor',
-          desc: 'Easily handles 25–30A motor starting surge up to 1.5 HP without relay contact welding or burning.',
+          title: 'Heavy Industrial Material Used for Controller Build',
+          desc: 'Heavy Industrial Material Used for Controller Build to smoothly handle motor starting surges up to 1.5 HP without burning or failure.',
         },
         {
           num: '03.',
@@ -216,7 +217,7 @@ export const CONTENT = {
           city: 'Mysuru',
           pumpContext: '1.5 HP Openwell Sump Pump',
           quote:
-            'Two cheap circuit-board controllers burnt out in my house within a year. After installing RUVIX, the heavy contactor handles our 1.5 HP motor smoothly every day with zero overflow.',
+            'Two cheap circuit-board controllers burnt out in my house within a year. After installing RUVIX, the heavy industrial material used for the controller build handles our 1.5 HP motor smoothly every day with zero overflow.',
         },
         {
           name: 'Kavitha Rao',
@@ -230,7 +231,7 @@ export const CONTENT = {
           city: 'Hassan',
           pumpContext: '1 HP Submersible Pump',
           quote:
-            'Our local electrician finished the installation in 20 minutes using the printed wiring guide. Knowing that only safe low-voltage DC goes to the float switches gives complete peace of mind for my family.',
+            'Our local electrician finished the installation in 20 minutes using the printed wiring guide. Knowing that only 12V Low-Voltage Safe Sensors go to the tank and sump gives complete peace of mind for my family.',
         },
         {
           name: 'Raghavendra K.',
@@ -257,8 +258,8 @@ export const CONTENT = {
         panelTitle: 'RUVIX IP65 PANEL',
         powerIn: '230V AC Mains',
         motorOut: '1.5 HP Motor',
-        tankFloat: 'Tank Float (3m DC)',
-        sumpFloat: 'Sump Float (5m DC)',
+        tankFloat: 'Tank Float (3m · 12V)',
+        sumpFloat: 'Sump Float (5m · 12V)',
       },
       steps: [
         {
@@ -269,27 +270,27 @@ export const CONTENT = {
         {
           num: '02.',
           title: 'Motor Output (Up to 1.5 HP)',
-          desc: 'Connect your pump motor supply wires to the heavy-duty industrial contactor Output terminals (supports single-phase pumps up to 1.5 HP / 25–30A surge).',
+          desc: 'Connect your pump motor supply wires to the heavy-duty Motor Output terminals (supports single-phase pumps up to 1.5 HP with Heavy Industrial Material Used for Controller Build).',
         },
         {
           num: '03.',
           title: 'Tank & Sump Float Switches',
-          desc: 'Install the 3m float switch in the overhead tank and the 5m float switch in the underground sump, then wire them to the isolated low-voltage DC sensor terminals.',
+          desc: 'Install the 3m float switch in the overhead tank and the 5m float switch in the underground sump, then wire them to the isolated 12V Low-Voltage Safe Sensor terminals.',
         },
       ],
       faqHeading: 'Frequently Asked Questions',
       faqs: [
         {
           q: 'Does RUVIX auto-resume after a power cut?',
-          a: 'Yes. Because RUVIX uses an industrial electromechanical relay and contactor design rather than a fragile microcontroller that hangs, it automatically reads both float switch levels and resumes safe Auto operation the moment electricity returns.',
+          a: 'Yes. Because RUVIX uses Heavy Industrial Material Used for Controller Build rather than a fragile microcontroller that hangs, it automatically reads both float switch levels and resumes safe Auto operation the moment electricity returns.',
         },
         {
           q: 'Is there any electric shock risk in the overhead tank or sump?',
-          a: 'Zero risk. No 230V AC mains electricity ever enters your water tanks. The sealed float switches operate exclusively on an isolated, shock-proof low-voltage DC safety circuit.',
+          a: 'Zero risk. No 230V AC mains electricity ever enters your water tanks. The sealed float switches operate exclusively on 12V Low-Voltage Safe Sensors (12 Volts).',
         },
         {
           q: 'Is it compatible with borewell and monoblock pumps up to 1.5 HP?',
-          a: 'Yes. It supports single-phase monoblock, openwell, centrifugal, and single-phase borewell/submersible pumps up to 1.5 HP. Its 25–30A industrial power contactor comfortably handles high starting current surges.',
+          a: 'Yes. It supports single-phase monoblock, openwell, centrifugal, and single-phase borewell/submersible pumps up to 1.5 HP. Heavy Industrial Material Used for Controller Build comfortably handles high starting current surges.',
         },
         {
           q: 'How does the Manual Bypass mode work?',
@@ -393,7 +394,7 @@ export const CONTENT = {
       heritage: 'ಮೈಸೂರು ಪರಂಪರೆ · ಹೊಯ್ಸಳ ಬಾಳಿಕೆ · ಬೆಂಗಳೂರು ತಂತ್ರಜ್ಞಾನ',
       title: 'ರುವಿಕ್ಸ್ ಸ್ಮಾರ್ಟ್ ಆಟೋಮ್ಯಾಟಿಕ್ ವಾಟರ್ ಲೆವೆಲ್ ಕಂಟ್ರೋಲರ್',
       tagline: '“ಪ್ರತಿ ಹನಿಯಲ್ಲೂ ನಿಖರತೆ, ಪ್ರತಿ ನಿಯಂತ್ರಣದಲ್ಲೂ ನಂಬಿಕೆ”',
-      desc: '1.5 HP ವರೆಗಿನ ಸಿಂಗಲ್-ಫೇಸ್ ಪಂಪ್‌ಗಳಿಗೆ ಸಂಪೂರ್ಣ ಸಂಪ್ + ಓವರ್‌ಹೆಡ್ ಟ್ಯಾಂಕ್ ಆಟೋಮೇಷನ್. 100% ಶಾಕ್-ಪ್ರೂಫ್ ಸೆನ್ಸರ್‌ಗಳು, ಹೆವಿ-ಡ್ಯೂಟಿ ಇಂಡಸ್ಟ್ರಿಯಲ್ ಪಾರ್ಟ್ಸ್ — ಕಡಿಮೆ ಗುಣಮಟ್ಟದ ಮದರ್‌ಬೋರ್ಡ್‌ಗಳಲ್ಲ!',
+      desc: '1.5 HP ವರೆಗಿನ ಸಿಂಗಲ್-ಫೇಸ್ ಪಂಪ್‌ಗಳಿಗೆ ಸಂಪೂರ್ಣ ಸಂಪ್ + ಓವರ್‌ಹೆಡ್ ಟ್ಯಾಂಕ್ ಆಟೋಮೇಷನ್. 100% ಶಾಕ್-ಪ್ರೂಫ್ 12V ಲೋ-ವೋಲ್ಟೇಜ್ ಸುರಕ್ಷಿತ ಸೆನ್ಸರ್‌ಗಳು ಮತ್ತು ಕಂಟ್ರೋಲರ್ ತಯಾರಿಕೆಯಲ್ಲಿ ಹೆವಿ ಇಂಡಸ್ಟ್ರಿಯಲ್ ಮೆಟೀರಿಯಲ್ ಬಳಕೆ — ಕಡಿಮೆ ಗುಣಮಟ್ಟದ ಮದರ್‌ಬೋರ್ಡ್‌ಗಳಲ್ಲ!',
       discountLabel: 'ವಿಶೇಷ ಕೊಡುಗೆ · 38% ರಿಯಾಯಿತಿ',
       mrpLabel: 'MRP ₹8,999',
       allInclusive: 'ಎಲ್ಲಾ ತೆರಿಗೆ ಸೇರಿ ಅಂತಿಮ ಬೆಲೆ · ಕರ್ನಾಟಕದಾದ್ಯಂತ ಉಚಿತ ಡೆಲಿವರಿ',
@@ -402,9 +403,9 @@ export const CONTENT = {
     },
     specs: [
       { label: 'ಪಂಪ್ ಸಾಮರ್ಥ್ಯ', value: '1.5 HP ವರೆಗೆ (ಸಿಂಗಲ್-ಫೇಸ್)' },
-      { label: 'ಸರ್ಜ್ ತಡೆದುಕೊಳ್ಳುವಿಕೆ', value: '25–30A ಇಂಡಸ್ಟ್ರಿಯಲ್ ಕಾಂಟ್ಯಾಕ್ಟರ್' },
+      { label: 'ಕಂಟ್ರೋಲರ್ ಗುಣಮಟ್ಟ', value: 'ಕಂಟ್ರೋಲರ್ ತಯಾರಿಕೆಯಲ್ಲಿ ಹೆವಿ ಇಂಡಸ್ಟ್ರಿಯಲ್ ಮೆಟೀರಿಯಲ್' },
       { label: 'ರಕ್ಷಣಾ ದರ್ಜೆ', value: 'IP65 ವಾಟರ್‌ಪ್ರೂಫ್ ಬಾಕ್ಸ್' },
-      { label: 'ಸೆನ್ಸರ್ ಸುರಕ್ಷತೆ', value: 'ಲೋ-ವೋಲ್ಟೇಜ್ DC (AC ಶೂನ್ಯ)' },
+      { label: 'ಸೆನ್ಸರ್ ಸುರಕ್ಷತೆ', value: '12V ಲೋ-ವೋಲ್ಟೇಜ್ ಸುರಕ್ಷಿತ ಸೆನ್ಸರ್‌ಗಳು' },
       { label: 'ಖಚಿತ ಸರ್ವಿಸ್', value: '1 ವರ್ಷದ ಖಚಿತ ಸರ್ವಿಸ್' },
     ],
     boxSection: {
@@ -447,12 +448,13 @@ export const CONTENT = {
       readouts: {
         tankEmpty: 'ಟ್ಯಾಂಕ್ ಖಾಲಿ (ಕಡಿಮೆ)',
         tankFull: 'ನೀರು ಇದೆ (ಟ್ಯಾಂಕ್ ಭರ್ತಿ)',
+        waterAvailableOk: 'ನೀರು ಇದೆ (OK)',
         sumpAvailable: 'ನೀರು ಇದೆ (OK)',
-        sumpEmpty: 'ಸಂಪ್ ಖಾಲಿ (OFF)',
+        sumpEmpty: 'ಸಂಪ್ ಖಾಲಿ',
         motorRunning: 'ಮೋಟರ್ ಚಾಲನೆಯಲ್ಲಿದೆ (ON)',
         motorStopped: 'ಆಟೋ ಆಫ್ ಆಗಿದೆ (OFF)',
-        motorProtected: 'ಮೋಟರ್ ಸುರಕ್ಷಿತ (OFF)',
-        motorManualOff: 'ಮ್ಯಾನುವಲ್ ಆಫ್ ಆಗಿದೆ',
+        motorProtected: 'ಮೋಟರ್ ಚಾಲನೆಯಲ್ಲಿಲ್ಲ (ಸಂಪ್ ಖಾಲಿ / ಡ್ರೈ-ರನ್ ರಕ್ಷಣೆ)',
+        motorManualOff: 'ಮೋಟರ್ ಆಫ್ (OFF)',
         motorManualOn: 'ಬೈಪಾಸ್ ಮೋಡ್ ಚಾಲನೆ (ON)',
       },
       diagram: {
@@ -470,12 +472,12 @@ export const CONTENT = {
         {
           num: '01.',
           title: '100% ಶಾಕ್-ಪ್ರೂಫ್ ಸುರಕ್ಷತೆ',
-          desc: 'ನೀರಿನ ಟ್ಯಾಂಕ್ ಅಥವಾ ಸಂಪ್‌ಗೆ ಯಾವುದೇ ಕರೆಂಟ್ ಹೋಗುವುದಿಲ್ಲ. ಸುರಕ್ಷಿತ ಲೋ-ವೋಲ್ಟೇಜ್ ಸೆನ್ಸರ್ ಕುಟುಂಬಕ್ಕೆ ಸಂಪೂರ್ಣ ರಕ್ಷಣೆ ನೀಡುತ್ತದೆ.',
+          desc: 'ನೀರಿನ ಟ್ಯಾಂಕ್ ಅಥವಾ ಸಂಪ್‌ಗೆ ಯಾವುದೇ AC ಕರೆಂಟ್ ಹೋಗುವುದಿಲ್ಲ. 12V ಲೋ-ವೋಲ್ಟೇಜ್ ಸುರಕ್ಷಿತ ಸೆನ್ಸರ್‌ಗಳು (12 ವೋಲ್ಟ್) ಕುಟುಂಬಕ್ಕೆ ಸಂಪೂರ್ಣ ರಕ್ಷಣೆ ನೀಡುತ್ತವೆ.',
         },
         {
           num: '02.',
-          title: 'ಹೆವಿ ಇಂಡಸ್ಟ್ರಿಯಲ್ ಕಾಂಟ್ಯಾಕ್ಟರ್',
-          desc: '1.5 HP ಮೋಟರ್ ಸ್ಟಾರ್ಟಿಂಗ್ ಕರೆಂಟ್ ಅನ್ನು ಸುಲಭವಾಗಿ ತಡೆದುಕೊಳ್ಳುತ್ತದೆ; ರಿಲೇ ಸುಟ್ಟುಹೋಗುವ ಭಯವೇ ಇಲ್ಲ.',
+          title: 'ಕಂಟ್ರೋಲರ್ ತಯಾರಿಕೆಯಲ್ಲಿ ಹೆವಿ ಇಂಡಸ್ಟ್ರಿಯಲ್ ಮೆಟೀರಿಯಲ್',
+          desc: '1.5 HP ವರೆಗಿನ ಮೋಟರ್ ಸ್ಟಾರ್ಟಿಂಗ್ ಲೋಡ್ ಅನ್ನು ಸುಲಭವಾಗಿ ತಡೆದುಕೊಳ್ಳುವಂತೆ ಹೆವಿ ಇಂಡಸ್ಟ್ರಿಯಲ್ ಮೆಟೀರಿಯಲ್ ಬಳಸಿ ನಿರ್ಮಿಸಲಾಗಿದೆ; ಸುಟ್ಟುಹೋಗುವ ಭಯವೇ ಇಲ್ಲ.',
         },
         {
           num: '03.',
@@ -501,7 +503,7 @@ export const CONTENT = {
           city: 'ಮೈಸೂರು',
           pumpContext: '1.5 HP ಓಪನ್‌ವೆಲ್ ಸಂಪ್ ಪಂಪ್',
           quote:
-            'ನಮ್ಮ ಮನೆಯಲ್ಲಿ ಎರಡು ಕಡಿಮೆ ಬೆಲೆಯ ಸರ್ಕ್ಯೂಟ್ ಬೋರ್ಡ್ ಕಂಟ್ರೋಲರ್‌ಗಳು ಒಂದೇ ವರ್ಷದಲ್ಲಿ ಸುಟ್ಟುಹೋಗಿದ್ದವು. ರುವಿಕ್ಸ್ ಹಾಕಿಸಿದ ಮೇಲೆ ಹೆವಿ ಕಾಂಟ್ಯಾಕ್ಟರ್ 1.5 HP ಮೋಟರ್ ಅನ್ನು ದಿನವೂ ಸುಗಮವಾಗಿ ನಡೆಸುತ್ತಿದೆ, ಒಂದು ಹನಿ ನೀರೂ ವ್ಯರ್ಥವಾಗುತ್ತಿಲ್ಲ.',
+            'ನಮ್ಮ ಮನೆಯಲ್ಲಿ ಎರಡು ಕಡಿಮೆ ಬೆಲೆಯ ಸರ್ಕ್ಯೂಟ್ ಬೋರ್ಡ್ ಕಂಟ್ರೋಲರ್‌ಗಳು ಒಂದೇ ವರ್ಷದಲ್ಲಿ ಸುಟ್ಟುಹೋಗಿದ್ದವು. ರುವಿಕ್ಸ್ ಹಾಕಿಸಿದ ಮೇಲೆ ಇದರ ಹೆವಿ ಇಂಡಸ್ಟ್ರಿಯಲ್ ಮೆಟೀರಿಯಲ್ ಬಿಲ್ಡ್ 1.5 HP ಮೋಟರ್ ಅನ್ನು ದಿನವೂ ಸುಗಮವಾಗಿ ನಡೆಸುತ್ತಿದೆ, ಒಂದು ಹನಿ ನೀರೂ ವ್ಯರ್ಥವಾಗುತ್ತಿಲ್ಲ.',
         },
         {
           name: 'ಕವಿತಾ ರಾವ್',
@@ -515,7 +517,7 @@ export const CONTENT = {
           city: 'ಹಾಸನ',
           pumpContext: '1 HP ಸಬ್‌ಮರ್ಸಿಬಲ್ ಪಂಪ್',
           quote:
-            'ಬಾಕ್ಸ್ ಜೊತೆ ಬಂದ ವೈರಿಂಗ್ ಗೈಡ್ ನೋಡಿ ನಮ್ಮ ಸ್ಥಳೀಯ ಎಲೆಕ್ಟ್ರಿಷಿಯನ್ ಕೇವಲ 20 ನಿಮಿಷದಲ್ಲಿ ಅಳವಡಿಸಿದರು. ಟ್ಯಾಂಕ್‌ಗೆ ಸುರಕ್ಷಿತ ಲೋ-ವೋಲ್ಟೇಜ್ DC ಮಾತ್ರ ಹೋಗುವುದರಿಂದ ಕುಟುಂಬಕ್ಕೆ ಸಂಪೂರ್ಣ ನೆಮ್ಮದಿ ಇದೆ.',
+            'ಬಾಕ್ಸ್ ಜೊತೆ ಬಂದ ವೈರಿಂಗ್ ಗೈಡ್ ನೋಡಿ ನಮ್ಮ ಸ್ಥಳೀಯ ಎಲೆಕ್ಟ್ರಿಷಿಯನ್ ಕೇವಲ 20 ನಿಮಿಷದಲ್ಲಿ ಅಳವಡಿಸಿದರು. ಟ್ಯಾಂಕ್‌ಗೆ 12V ಲೋ-ವೋಲ್ಟೇಜ್ ಸುರಕ್ಷಿತ ಸೆನ್ಸರ್‌ಗಳು ಮಾತ್ರ ಹೋಗುವುದರಿಂದ ಕುಟುಂಬಕ್ಕೆ ಸಂಪೂರ್ಣ ನೆಮ್ಮದಿ ಇದೆ.',
         },
         {
           name: 'ರಾಘವೇಂದ್ರ ಕೆ.',
@@ -542,8 +544,8 @@ export const CONTENT = {
         panelTitle: 'ರುವಿಕ್ಸ್ IP65 ಪ್ಯಾನೆಲ್',
         powerIn: '230V AC ಪವರ್',
         motorOut: '1.5 HP ಮೋಟರ್',
-        tankFloat: 'ಟ್ಯಾಂಕ್ ಫ್ಲೋಟ್ (3m DC)',
-        sumpFloat: 'ಸಂಪ್ ಫ್ಲೋಟ್ (5m DC)',
+        tankFloat: 'ಟ್ಯಾಂಕ್ ಫ್ಲೋಟ್ (3m · 12V)',
+        sumpFloat: 'ಸಂಪ್ ಫ್ಲೋಟ್ (5m · 12V)',
       },
       steps: [
         {
@@ -554,27 +556,27 @@ export const CONTENT = {
         {
           num: '02.',
           title: 'ಮೋಟರ್ ಔಟ್‌ಪುಟ್ (1.5 HP ವರೆಗೆ)',
-          desc: 'ನಿಮ್ಮ ಪಂಪ್ ಮೋಟರ್ ವೈರ್‌ಗಳನ್ನು ಹೆವಿ-ಡ್ಯೂಟಿ ಇಂಡಸ್ಟ್ರಿಯಲ್ ಕಾಂಟ್ಯಾಕ್ಟರ್ ಔಟ್‌ಪುಟ್ ಟರ್ಮಿನಲ್‌ಗೆ ಜೋಡಿಸಿ (1.5 HP ವರೆಗಿನ ಸಿಂಗಲ್-ಫೇಸ್ ಪಂಪ್‌ಗಳಿಗೆ ಸೂಕ್ತ).',
+          desc: 'ನಿಮ್ಮ ಪಂಪ್ ಮೋಟರ್ ವೈರ್‌ಗಳನ್ನು ಹೆವಿ-ಡ್ಯೂಟಿ ಮೋಟರ್ ಔಟ್‌ಪುಟ್ ಟರ್ಮಿನಲ್‌ಗೆ ಜೋಡಿಸಿ (1.5 HP ವರೆಗಿನ ಸಿಂಗಲ್-ಫೇಸ್ ಪಂಪ್‌ಗಳಿಗೆ ಸೂಕ್ತ; ಕಂಟ್ರೋಲರ್ ತಯಾರಿಕೆಯಲ್ಲಿ ಹೆವಿ ಇಂಡಸ್ಟ್ರಿಯಲ್ ಮೆಟೀರಿಯಲ್ ಬಳಸಲಾಗಿದೆ).',
         },
         {
           num: '03.',
           title: 'ಟ್ಯಾಂಕ್ & ಸಂಪ್ ಫ್ಲೋಟ್ ಸ್ವಿಚ್‌ಗಳು',
-          desc: '3m ಫ್ಲೋಟ್ ಸ್ವಿಚ್ ಅನ್ನು ಓವರ್‌ಹೆಡ್ ಟ್ಯಾಂಕ್‌ನಲ್ಲಿ ಮತ್ತು 5m ಫ್ಲೋಟ್ ಸ್ವಿಚ್ ಅನ್ನು ಸಂಪ್‌ನಲ್ಲಿ ಇಳಿಸಿ, ಅವುಗಳ ವೈರ್‌ಗಳನ್ನು ಸುರಕ್ಷಿತ ಲೋ-ವೋಲ್ಟೇಜ್ DC ಸೆನ್ಸರ್ ಟರ್ಮಿನಲ್‌ಗೆ ಜೋಡಿಸಿ.',
+          desc: '3m ಫ್ಲೋಟ್ ಸ್ವಿಚ್ ಅನ್ನು ಓವರ್‌ಹೆಡ್ ಟ್ಯಾಂಕ್‌ನಲ್ಲಿ ಮತ್ತು 5m ಫ್ಲೋಟ್ ಸ್ವಿಚ್ ಅನ್ನು ಸಂಪ್‌ನಲ್ಲಿ ಇಳಿಸಿ, ಅವುಗಳ ವೈರ್‌ಗಳನ್ನು ಸುರಕ್ಷಿತ 12V ಲೋ-ವೋಲ್ಟೇಜ್ ಸೆನ್ಸರ್ ಟರ್ಮಿನಲ್‌ಗೆ ಜೋಡಿಸಿ.',
         },
       ],
       faqHeading: 'ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಗಳು (FAQ)',
       faqs: [
         {
           q: 'ಕರೆಂಟ್ ಹೋಗಿ ಮತ್ತೆ ಬಂದಾಗ ರುವಿಕ್ಸ್ ತಾನಾಗಿಯೇ ಕೆಲಸ ಮುಂದುವರಿಸುತ್ತದೆಯೇ?',
-          a: 'ಹೌದು. ರುವಿಕ್ಸ್‌ನಲ್ಲಿ ಹ್ಯಾಂಗ್ ಆಗುವ ಸಾಧಾರಣ ಮೈಕ್ರೋಕಂಟ್ರೋಲರ್ ಬದಲಾಗಿ ಇಂಡಸ್ಟ್ರಿಯಲ್ ರಿಲೇ ಮತ್ತು ಕಾಂಟ್ಯಾಕ್ಟರ್ ಬಳಸಿರುವುದರಿಂದ, ಕರೆಂಟ್ ಬಂದ ತಕ್ಷಣ ಎರಡೂ ಟ್ಯಾಂಕ್ ನೀರಿನ ಮಟ್ಟ ಪರಿಶೀಲಿಸಿ ತಾನಾಗಿಯೇ ಆಟೋ ಮೋಡ್‌ನಲ್ಲಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ.',
+          a: 'ಹೌದು. ರುವಿಕ್ಸ್‌ನಲ್ಲಿ ಹ್ಯಾಂಗ್ ಆಗುವ ಸಾಧಾರಣ ಮೈಕ್ರೋಕಂಟ್ರೋಲರ್ ಬದಲಾಗಿ ಕಂಟ್ರೋಲರ್ ತಯಾರಿಕೆಯಲ್ಲಿ ಹೆವಿ ಇಂಡಸ್ಟ್ರಿಯಲ್ ಮೆಟೀರಿಯಲ್ ಬಳಸಿರುವುದರಿಂದ, ಕರೆಂಟ್ ಬಂದ ತಕ್ಷಣ ಎರಡೂ ಟ್ಯಾಂಕ್ ನೀರಿನ ಮಟ್ಟ ಪರಿಶೀಲಿಸಿ ತಾನಾಗಿಯೇ ಆಟೋ ಮೋಡ್‌ನಲ್ಲಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ.',
         },
         {
           q: 'ನೀರಿನ ಟ್ಯಾಂಕ್ ಅಥವಾ ಸಂಪ್‌ನಲ್ಲಿ ಶಾಕ್ ಹೊಡೆಯುವ ಭಯ ಇದೆಯೇ?',
-          a: 'ಖಂಡಿತ ಇಲ್ಲ — 100% ಶಾಕ್-ಪ್ರೂಫ್. ಟ್ಯಾಂಕ್ ಅಥವಾ ಸಂಪ್‌ಗೆ ಯಾವುದೇ 230V AC ಕರೆಂಟ್ ಹೋಗುವುದಿಲ್ಲ. ಸೀಲ್ಡ್ ಫ್ಲೋಟ್ ಸ್ವಿಚ್‌ಗಳು ಸುರಕ್ಷಿತ ಲೋ-ವೋಲ್ಟೇಜ್ DC ಸರ್ಕ್ಯೂಟ್‌ನಲ್ಲಿ ಮಾತ್ರ ಕೆಲಸ ಮಾಡುತ್ತವೆ.',
+          a: 'ಖಂಡಿತ ಇಲ್ಲ — 100% ಶಾಕ್-ಪ್ರೂಫ್. ಟ್ಯಾಂಕ್ ಅಥವಾ ಸಂಪ್‌ಗೆ ಯಾವುದೇ 230V AC ಕರೆಂಟ್ ಹೋಗುವುದಿಲ್ಲ. ಸೀಲ್ಡ್ ಫ್ಲೋಟ್ ಸ್ವಿಚ್‌ಗಳು 12V ಲೋ-ವೋಲ್ಟೇಜ್ ಸುರಕ್ಷಿತ ಸೆನ್ಸರ್ ಸರ್ಕ್ಯೂಟ್‌ನಲ್ಲಿ (12 ವೋಲ್ಟ್) ಮಾತ್ರ ಕೆಲಸ ಮಾಡುತ್ತವೆ.',
         },
         {
           q: '1.5 HP ವರೆಗಿನ ಬೋರ್‌ವೆಲ್ ಮತ್ತು ಮೋನೋಬ್ಲಾಕ್ ಪಂಪ್‌ಗಳಿಗೆ ಇದು ಸೂಕ್ತವೇ?',
-          a: 'ಹೌದು. 1.5 HP ವರೆಗಿನ ಎಲ್ಲಾ ಸಿಂಗಲ್-ಫೇಸ್ ಮೋನೋಬ್ಲಾಕ್, ಓಪನ್‌ವೆಲ್, ಸೆಂಟ್ರಿಫ್ಯೂಗಲ್ ಮತ್ತು ಬೋರ್‌ವೆಲ್ ಸಬ್‌ಮರ್ಸಿಬಲ್ ಪಂಪ್‌ಗಳಿಗೆ ಸಂಪೂರ್ಣವಾಗಿ ಸೂಕ್ತವಾಗಿದೆ. 25–30A ಇಂಡಸ್ಟ್ರಿಯಲ್ ಕಾಂಟ್ಯಾಕ್ಟರ್ ಸ್ಟಾರ್ಟಿಂಗ್ ಸರ್ಜ್ ಅನ್ನು ಸುಲಭವಾಗಿ ತಡೆದುಕೊಳ್ಳುತ್ತದೆ.',
+          a: 'ಹೌದು. 1.5 HP ವರೆಗಿನ ಎಲ್ಲಾ ಸಿಂಗಲ್-ಫೇಸ್ ಮೋನೋಬ್ಲಾಕ್, ಓಪನ್‌ವೆಲ್, ಸೆಂಟ್ರಿಫ್ಯೂಗಲ್ ಮತ್ತು ಬೋರ್‌ವೆಲ್ ಸಬ್‌ಮರ್ಸಿಬಲ್ ಪಂಪ್‌ಗಳಿಗೆ ಸಂಪೂರ್ಣವಾಗಿ ಸೂಕ್ತವಾಗಿದೆ. ಕಂಟ್ರೋಲರ್ ತಯಾರಿಕೆಯಲ್ಲಿ ಬಳಸಿರುವ ಹೆವಿ ಇಂಡಸ್ಟ್ರಿಯಲ್ ಮೆಟೀರಿಯಲ್ ಸ್ಟಾರ್ಟಿಂಗ್ ಸರ್ಜ್ ಅನ್ನು ಸುಲಭವಾಗಿ ತಡೆದುಕೊಳ್ಳುತ್ತದೆ.',
         },
         {
           q: 'ಮ್ಯಾನುವಲ್ ಬೈಪಾಸ್ ಮೋಡ್ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ?',

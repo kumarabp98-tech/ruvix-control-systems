@@ -42,7 +42,7 @@ export function WiringAndFaqSection({ lang }: WiringAndFaqSectionProps) {
             viewBox="0 0 820 180"
             className="w-full min-w-[600px] h-auto"
             role="img"
-            aria-label="3-step wiring overview diagram showing 230V AC Mains Input, 1.5 HP Motor Output, and Tank & Sump low-voltage DC Float Switches connected to the RUVIX IP65 panel"
+            aria-label="3-step wiring overview diagram showing 230V AC Mains Input, 1.5 HP Motor Output, and Tank & Sump 12V low-voltage safe Float Switches connected to the RUVIX IP65 panel"
           >
             {/* Left: 230V AC Mains */}
             <rect x="16" y="42" width="160" height="84" rx="10" fill="#112240" stroke="#f59e0b" strokeWidth="2" />
@@ -75,11 +75,11 @@ export function WiringAndFaqSection({ lang }: WiringAndFaqSectionProps) {
 
             <rect x="444" y="66" width="66" height="44" rx="6" fill="#0a192f" stroke="#38bdf8" strokeWidth="1.2" />
             <text x="477" y="92" textAnchor="middle" fill="#7dd3fc" fontSize="11" fontWeight="700">
-              DC FLOAT
+              12V FLOAT
             </text>
 
-            <text x="400" y="138" textAnchor="middle" fill="#94a3b8" fontSize="10.5">
-              25–30A Industrial Contactor · Isolated 24V DC Control
+            <text x="400" y="138" textAnchor="middle" fill="#94a3b8" fontSize="9.5">
+              Heavy Industrial Material Build · 12V Low-Voltage Safe Sensors
             </text>
 
             {/* Right Top: Motor Output */}

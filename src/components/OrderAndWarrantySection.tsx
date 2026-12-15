@@ -16,14 +16,21 @@ import {
   CONTENT,
   ORDER_BRANCHES,
   SUPPORT_WA,
-  UNIT_PRICE,
   type Language,
   type OrderBranchId,
 } from '../data/translations';
+import {
+  DEFAULT_PRODUCT,
+  formatProductLabel,
+  type ErpProduct,
+} from '../data/erpStore';
 
 interface OrderAndWarrantySectionProps {
   lang: Language;
   prefilledReferralCode: string;
+  products: ErpProduct[];
+  selectedProductId: string;
+  onSelectProduct: (id: string) => void;
 }
 
 interface RegisteredSerialRecord {
@@ -96,9 +103,16 @@ function submitToWeb3Forms(payload: Record<string, string>) {
 export function OrderAndWarrantySection({
   lang,
   prefilledReferralCode,
+  products,
+  selectedProductId,
+  onSelectProduct,
 }: OrderAndWarrantySectionProps) {
   const to = CONTENT[lang].order;
   const tw = CONTENT[lang].warranty;
+
+  const activeProduct =
+    products.find((p) => p.id === selectedProductId) ?? products[0] ?? DEFAULT_PRODUCT;
+  const activeProductLabel = formatProductLabel(activeProduct);
 
   // Order Form State (branch and address start completely empty)
   const [selectedBranchId, setSelectedBranchId] = useState<OrderBranchId | ''>('');
@@ -161,7 +175,7 @@ export function OrderAndWarrantySection({
   }, [branchDropdownOpen]);
 
   const selectedBranch = ORDER_BRANCHES.find((b) => b.id === selectedBranchId) ?? null;
-  const totalAmount = (UNIT_PRICE * ordQty).toLocaleString('en-IN');
+  const totalAmount = (activeProduct.price * ordQty).toLocaleString('en-IN');
 
   function handleSelectBranch(branchId: OrderBranchId) {
     setSelectedBranchId(branchId);
@@ -181,6 +195,15 @@ export function OrderAndWarrantySection({
 
   function handleOrderSubmit(e: FormEvent) {
     e.preventDefault();
+    if (!activeProduct.inStock) {
+      setOrdError(
+        lang === 'en'
+          ? 'This product is currently Out of Stock. Please choose another available model or check back soon.'
+          : 'ಈ ಉತ್ಪನ್ನ ಪ್ರಸ್ತುತ ಸ್ಟಾಕ್ ಇಲ್ಲ. ದಯವಿಟ್ಟು ಲಭ್ಯವಿರುವ ಮತ್ತೊಂದು ಮಾದರಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.'
+      );
+      return;
+    }
+
     const cleanPhone = ordPhone.replace(/\D/g, '');
     const trimmedAddress = ordAddress.trim();
 
@@ -208,12 +231,13 @@ export function OrderAndWarrantySection({
       mobile: cleanPhone,
       branch: `${selectedBranch.labelEn} (${selectedBranch.phoneIntl})`,
       delivery_address: trimmedAddress,
+      product: activeProductLabel,
       quantity: String(ordQty),
       total_price: `₹${totalAmount} (All-Inclusive + Free Delivery)`,
       referral_id: refText,
     });
 
-    const msg = `*NEW ORDER - RUVIX CONTROL SYSTEMS*\n----------------------------------\n*Nearest Branch:* ${selectedBranch.labelEn} (${selectedBranch.phoneIntl})\n*Product:* RUVIX Smart Water Controller (Complete Set)\n*Quantity:* ${ordQty}\n*Final Price:* ₹${totalAmount} (All-Inclusive + Free Delivery)\n*Customer Name:* ${ordName.trim()}\n*Mobile:* ${cleanPhone}\n*Address:* ${trimmedAddress}\n*Referral ID:* ${refText}\n----------------------------------\nPlease confirm my order!`;
+    const msg = `*NEW ORDER - RUVIX CONTROL SYSTEMS*\n----------------------------------\n*Nearest Branch:* ${selectedBranch.labelEn} (${selectedBranch.phoneIntl})\n*Product:* ${activeProductLabel}\n*Quantity:* ${ordQty}\n*Final Price:* ₹${totalAmount} (All-Inclusive + Free Delivery)\n*Customer Name:* ${ordName.trim()}\n*Mobile:* ${cleanPhone}\n*Address:* ${trimmedAddress}\n*Referral ID:* ${refText}\n----------------------------------\nPlease confirm my order!`;
     setOrdPayload({
       message: msg,
       waNumber: selectedBranch.waNumber,
@@ -286,12 +310,59 @@ export function OrderAndWarrantySection({
             <p className="text-xs font-bold tracking-wide text-[#0284c7] mb-1">
               {to.kicker}
             </p>
-            <h3 className="text-xl sm:text-2xl font-extrabold text-[#0a192f] mb-5">
-              {to.title}
-            </h3>
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <h3 className="text-xl sm:text-2xl font-extrabold text-[#0a192f]">
+                {lang === 'en'
+                  ? `Order RUVIX (${`₹${activeProduct.price.toLocaleString('en-IN')}`})`
+                  : `ರುವಿಕ್ಸ್ ಆರ್ಡರ್ ಮಾಡಿ (₹${activeProduct.price.toLocaleString('en-IN')})`}
+              </h3>
+              {!activeProduct.inStock && (
+                <span className="px-2.5 py-1 rounded-lg bg-red-100 border border-red-300 text-red-800 text-xs font-extrabold uppercase tracking-wide">
+                  {lang === 'en' ? 'Out of Stock' : 'ಸ್ಟಾಕ್ ಇಲ್ಲ'}
+                </span>
+              )}
+            </div>
+
+            {!activeProduct.inStock && (
+              <div
+                role="status"
+                className="mb-4 flex items-start gap-2.5 rounded-xl border border-red-300 bg-red-50 px-3.5 py-3 text-xs font-semibold text-red-900"
+              >
+                <AlertTriangle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+                <p className="leading-relaxed">
+                  {lang === 'en'
+                    ? `${activeProductLabel} is currently Out of Stock. WhatsApp ordering is temporarily disabled until stock resumes.`
+                    : `${activeProductLabel} ಪ್ರಸ್ತುತ ಸ್ಟಾಕ್ ಇಲ್ಲ. ಸ್ಟಾಕ್ ಲಭ್ಯವಾಗುವವರೆಗೆ WhatsApp ಆರ್ಡರ್ ತಾತ್ಕಾಲಿಕವಾಗಿ ನಿಲ್ಲಿಸಲಾಗಿದೆ.`}
+                </p>
+              </div>
+            )}
 
             {!ordPayload ? (
               <form onSubmit={handleOrderSubmit} className="space-y-4" noValidate>
+                {/* Product Selector when multiple products exist in ERP */}
+                {products.length > 1 && (
+                  <div>
+                    <label htmlFor="ord-product-select" className="block text-xs font-bold text-[#0a192f] mb-1.5">
+                      {lang === 'en' ? 'Select Product Model *' : 'ಉತ್ಪನ್ನದ ಮಾದರಿ ಆಯ್ಕೆಮಾಡಿ *'}
+                    </label>
+                    <select
+                      id="ord-product-select"
+                      value={activeProduct.id}
+                      onChange={(e) => {
+                        onSelectProduct(e.target.value);
+                        setOrdError('');
+                      }}
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-[#fdfbf7] text-sm font-semibold text-[#0a192f] focus:outline-none focus:border-[#0a192f]"
+                    >
+                      {products.map((prod) => (
+                        <option key={prod.id} value={prod.id}>
+                          {formatProductLabel(prod)} — ₹{prod.price.toLocaleString('en-IN')}
+                          {!prod.inStock ? ' (Out of Stock)' : ''}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
                 {/* One-Click Branch Dropdown Selector (unselected by default) */}
                 <div ref={dropdownRef} className="relative">
                   <label
@@ -500,9 +571,18 @@ export function OrderAndWarrantySection({
 
                 <button
                   type="submit"
-                  className="w-full py-3.5 px-5 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-bold text-sm sm:text-base shadow-sm transition-colors cursor-pointer"
+                  disabled={!activeProduct.inStock}
+                  className={`w-full py-3.5 px-5 rounded-xl font-bold text-sm sm:text-base shadow-sm transition-colors ${
+                    activeProduct.inStock
+                      ? 'bg-[#059669] hover:bg-[#047857] text-white cursor-pointer'
+                      : 'bg-slate-200 text-slate-500 cursor-not-allowed'
+                  }`}
                 >
-                  {to.submitBtn}
+                  {activeProduct.inStock
+                    ? to.submitBtn
+                    : lang === 'en'
+                      ? 'Out of Stock — Ordering Disabled'
+                      : 'ಸ್ಟಾಕ್ ಇಲ್ಲ — ಆರ್ಡರ್ ತಾತ್ಕಾಲಿಕವಾಗಿ ನಿಲ್ಲಿಸಲಾಗಿದೆ'}
                 </button>
               </form>
             ) : (

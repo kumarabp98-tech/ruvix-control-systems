@@ -17,10 +17,14 @@ import {
   BRANCHES,
   COMPANY_WA,
   CONTENT,
+  MRP_PRICE,
   SUPPORT_WA,
-  UNIT_PRICE,
   type Language,
 } from './data/translations';
+import {
+  DEFAULT_PRODUCT,
+  useErpProducts,
+} from './data/erpStore';
 import { ResilientImage } from './components/ResilientImage';
 import { LedPanelSimulator } from './components/LedPanelSimulator';
 import { ReviewsSection } from './components/ReviewsSection';
@@ -38,9 +42,19 @@ function isBillPath(pathname: string): boolean {
 export default function App() {
   const [lang, setLang] = useState<Language>('en');
   const [prefilledRefCode, setPrefilledRefCode] = useState('');
+  const [products] = useErpProducts();
+  const [selectedProductId, setSelectedProductId] = useState<string>(
+    () => products[0]?.id ?? DEFAULT_PRODUCT.id
+  );
   const [showBillingPortal, setShowBillingPortal] = useState<boolean>(() =>
     typeof window !== 'undefined' ? isBillPath(window.location.pathname) : false
   );
+
+  useEffect(() => {
+    if (products.length > 0 && !products.some((p) => p.id === selectedProductId)) {
+      setSelectedProductId(products[0].id);
+    }
+  }, [products, selectedProductId]);
 
   useEffect(() => {
     function handlePopState() {
@@ -72,9 +86,21 @@ export default function App() {
   }
 
   const t = CONTENT[lang];
+  const primaryProduct =
+    products.find((p) => p.id === DEFAULT_PRODUCT.id) ?? products[0] ?? DEFAULT_PRODUCT;
+  const heroDiscountPct =
+    primaryProduct.price > 0 && primaryProduct.price < MRP_PRICE
+      ? Math.round(((MRP_PRICE - primaryProduct.price) / MRP_PRICE) * 100)
+      : 0;
 
   function handleApplyReferral(code: string) {
     setPrefilledRefCode(code);
+    const el = document.getElementById('order-section');
+    el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function handleSelectStoreProduct(productId: string) {
+    setSelectedProductId(productId);
     const el = document.getElementById('order-section');
     el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -238,32 +264,54 @@ export default function App() {
                   </p>
                 </div>
 
-                {/* Single Clear Price Spotlight */}
+                {/* Single Clear Price Spotlight (Synced with ERP Manage Products) */}
                 <div className="mt-7 bg-white text-[#1e293b] rounded-2xl border-2 border-[#d4af37] p-5 sm:p-6 shadow-lg">
                   <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
                     <span className="text-xs font-extrabold tracking-wide text-red-700">
-                      {t.hero.discountLabel}
+                      {heroDiscountPct > 0
+                        ? lang === 'en'
+                          ? `Special Launch Offer · ${heroDiscountPct}% Off`
+                          : `ವಿಶೇಷ ಕೊಡುಗೆ · ${heroDiscountPct}% ರಿಯಾಯಿತಿ`
+                        : t.hero.discountLabel}
                     </span>
                     <span className="text-xs font-semibold text-[#059669]">
                       {t.hero.allInclusive}
                     </span>
                   </div>
 
-                  <div className="flex items-baseline gap-3 my-2">
+                  <div className="flex flex-wrap items-center gap-3 my-2">
                     <span className="text-4xl sm:text-5xl font-extrabold text-[#0a192f] tabular-nums tracking-tight">
-                      ₹{UNIT_PRICE.toLocaleString('en-IN')}
+                      ₹{primaryProduct.price.toLocaleString('en-IN')}
                     </span>
-                    <span className="text-lg font-semibold text-slate-400 line-through tabular-nums">
-                      {t.hero.mrpLabel}
-                    </span>
+                    {primaryProduct.price < MRP_PRICE && (
+                      <span className="text-lg font-semibold text-slate-400 line-through tabular-nums">
+                        {t.hero.mrpLabel}
+                      </span>
+                    )}
+                    {!primaryProduct.inStock && (
+                      <span className="px-2.5 py-1 rounded-lg bg-red-100 border border-red-300 text-red-800 text-xs font-extrabold uppercase tracking-wide">
+                        {lang === 'en' ? 'Out of Stock' : 'ಸ್ಟಾಕ್ ಇಲ್ಲ (Out of Stock)'}
+                      </span>
+                    )}
                   </div>
 
-                  <a
-                    href="#order-section"
-                    className="mt-4 block w-full text-center py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#059669] to-[#047857] hover:from-[#047857] hover:to-[#065f46] text-white font-extrabold text-sm sm:text-base shadow-md transition-transform duration-150 hover:-translate-y-0.5"
-                  >
-                    {t.hero.cta}
-                  </a>
+                  {primaryProduct.inStock ? (
+                    <a
+                      href="#order-section"
+                      onClick={() => setSelectedProductId(primaryProduct.id)}
+                      className="mt-4 block w-full text-center py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#059669] to-[#047857] hover:from-[#047857] hover:to-[#065f46] text-white font-extrabold text-sm sm:text-base shadow-md transition-transform duration-150 hover:-translate-y-0.5"
+                    >
+                      {t.hero.cta}
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled
+                      className="mt-4 block w-full text-center py-3.5 px-6 rounded-xl bg-slate-200 text-slate-500 font-extrabold text-sm sm:text-base cursor-not-allowed"
+                    >
+                      {lang === 'en' ? 'Currently Out of Stock' : 'ಪ್ರಸ್ತುತ ಸ್ಟಾಕ್ ಲಭ್ಯವಿಲ್ಲ (Out of Stock)'}
+                    </button>
+                  )}
                 </div>
               </div>
 
@@ -442,8 +490,94 @@ export default function App() {
         {/* Refer a Friend & Earn up to ₹1,00,000 */}
         <ReferralSection lang={lang} onApplyReferralToOrder={handleApplyReferral} />
 
+        {/* Dynamic Product Lineup Showcase (Appears automatically when additional products are added in Staff ERP) */}
+        {products.length > 1 && (
+          <section id="catalog" className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 pb-10">
+            <div className="text-center max-w-2xl mx-auto mb-8">
+              <p className="text-xs sm:text-sm font-bold tracking-wide text-[#0284c7] mb-1.5">
+                {lang === 'en' ? 'RUVIX Product Range' : 'ರುವಿಕ್ಸ್ ಉತ್ಪನ್ನಗಳ ಶ್ರೇಣಿ'}
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0a192f] tracking-tight">
+                {lang === 'en' ? 'Available RUVIX Models & Pricing' : 'ಲಭ್ಯವಿರುವ ರುವಿಕ್ಸ್ ಮಾದರಿಗಳು ಮತ್ತು ಬೆಲೆ'}
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {products.map((prod) => (
+                <div
+                  key={prod.id}
+                  className={`rounded-2xl border p-5 flex flex-col justify-between shadow-sm transition-colors ${
+                    prod.inStock
+                      ? 'bg-white border-[#e6d5b8] hover:border-[#d4af37]'
+                      : 'bg-slate-50 border-red-200'
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-2 mb-2">
+                      <span className="font-mono text-xs font-bold text-[#b45309] bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md">
+                        {prod.modelCode}
+                      </span>
+                      <span
+                        className={`text-xs font-extrabold px-2 py-0.5 rounded-md border ${
+                          prod.inStock
+                            ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                            : 'bg-red-100 text-red-800 border-red-300'
+                        }`}
+                      >
+                        {prod.inStock
+                          ? lang === 'en'
+                            ? 'In Stock'
+                            : 'ಲಭ್ಯವಿದೆ'
+                          : lang === 'en'
+                            ? 'Out of Stock'
+                            : 'ಸ್ಟಾಕ್ ಇಲ್ಲ'}
+                      </span>
+                    </div>
+                    <h3 className="text-base font-extrabold text-[#0a192f] leading-snug">
+                      {prod.name}
+                    </h3>
+                    <p className="text-xs text-slate-600 leading-relaxed mt-2">
+                      {prod.description}
+                    </p>
+                  </div>
+
+                  <div className="mt-5 pt-4 border-t border-slate-200 flex items-center justify-between gap-3">
+                    <span className="text-2xl font-extrabold text-[#0a192f] tabular-nums">
+                      ₹{prod.price.toLocaleString('en-IN')}
+                    </span>
+                    <button
+                      type="button"
+                      disabled={!prod.inStock}
+                      onClick={() => handleSelectStoreProduct(prod.id)}
+                      className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-colors ${
+                        prod.inStock
+                          ? 'bg-[#059669] hover:bg-[#047857] text-white cursor-pointer'
+                          : 'bg-slate-200 text-slate-500 cursor-not-allowed'
+                      }`}
+                    >
+                      {prod.inStock
+                        ? lang === 'en'
+                          ? 'Order Now'
+                          : 'ಆರ್ಡರ್ ಮಾಡಿ'
+                        : lang === 'en'
+                          ? 'Out of Stock'
+                          : 'ಸ್ಟಾಕ್ ಇಲ್ಲ'}
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Direct Factory Order & 1-Year Digital Warranty Registration */}
-        <OrderAndWarrantySection lang={lang} prefilledReferralCode={prefilledRefCode} />
+        <OrderAndWarrantySection
+          lang={lang}
+          prefilledReferralCode={prefilledRefCode}
+          products={products}
+          selectedProductId={selectedProductId}
+          onSelectProduct={setSelectedProductId}
+        />
       </main>
 
       {/* Quiet Royal Navy Footer */}

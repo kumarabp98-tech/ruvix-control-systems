@@ -10,6 +10,7 @@ export const ASSETS = {
   controllerHero: '/assets/aistudio/1797188987585_e1a5995f.png',
   industrialInternals: '/src/assets/images/ruvix_industrial_internals_1797181440036.jpg',
   completeKit: '/assets/aistudio/1797188987585_e1a5995f.png',
+  demoVideo: '/ruvix-demo.mp4',
 } as const;
 
 export const BRANCHES = [
@@ -123,6 +124,24 @@ export const CONTENT = {
       { label: 'Sensor Safety', value: '12V Low-Voltage Safe Sensors' },
       { label: 'Assured Service', value: '1-Year Assured Service' },
     ],
+    productInAction: {
+      kicker: 'Watch RUVIX Solve Daily Tank Overflow',
+      title: 'Product In Action',
+      subtitle:
+        'See how RUVIX automatically stops overhead tank overflow, protects your sump pump from dry-run burnout, and delivers complete peace of mind for every home.',
+      highlights: [
+        'Stops terrace water overflow automatically the second your overhead tank fills',
+        'Prevents pump coil burning with automatic Sump Empty dry-run cut-off',
+        '12V Low-Voltage Safe Sensors — 100% shock-proof protection for your family',
+        'Direct sales & service across Mysuru, Hassan & Bengaluru',
+      ],
+      unmuteBtn: 'Unmute Sound',
+      muteBtn: 'Mute Sound',
+      fullscreenBtn: 'Fullscreen',
+      orderWaBtn: 'Order Now on WhatsApp',
+      orderWaText:
+        'Hello RUVIX Control Systems! I watched the Product In Action video and want to order the RUVIX Smart Automatic Water Level Controller.',
+    },
     boxSection: {
       kicker: 'Complete Ready-to-Install Kit',
       title: 'What You Get in the Box & Quality Guarantee',
@@ -411,6 +430,24 @@ export const CONTENT = {
       { label: 'ಸೆನ್ಸರ್ ಸುರಕ್ಷತೆ', value: '12V ಲೋ-ವೋಲ್ಟೇಜ್ ಸುರಕ್ಷಿತ ಸೆನ್ಸರ್‌ಗಳು' },
       { label: 'ಖಚಿತ ಸರ್ವಿಸ್', value: '1 ವರ್ಷದ ಖಚಿತ ಸರ್ವಿಸ್' },
     ],
+    productInAction: {
+      kicker: 'ನೀರಿನ ಓವರ್‌ಫ್ಲೋಗೆ ಶಾಶ್ವತ ಪರಿಹಾರ',
+      title: 'Product In Action — ರುವಿಕ್ಸ್ ಕಾರ್ಯವೈಖರಿ ನೋಡಿ',
+      subtitle:
+        'ಓವರ್‌ಹೆಡ್ ಟ್ಯಾಂಕ್ ತುಂಬಿದ ತಕ್ಷಣ ಮೋಟರ್ ಆಟೋ ಆಫ್ ಆಗಿ ನೀರು ಮತ್ತು ಕರೆಂಟ್ ಹೇಗೆ ಉಳಿತಾಯವಾಗುತ್ತದೆ ಹಾಗೂ ಸಂಪ್ ಖಾಲಿಯಾದಾಗ ಮೋಟರ್ ಸುಡದಂತೆ ಹೇಗೆ ರಕ್ಷಿಸುತ್ತದೆ ಎಂಬುದನ್ನು ವೀಡಿಯೊದಲ್ಲಿ ನೋಡಿ.',
+      highlights: [
+        'ಟ್ಯಾಂಕ್ ತುಂಬಿದ ಸೆಕೆಂಡ್‌ನಲ್ಲೇ ಆಟೋ ಆಫ್ — ಒಂದು ಹನಿ ನೀರೂ ವ್ಯರ್ಥವಾಗದು',
+        'ಸಂಪ್ ಖಾಲಿಯಾದಾಗ ಆಟೋಮ್ಯಾಟಿಕ್ ಡ್ರೈ-ರನ್ ಕಟ್-ಆಫ್ ಮೂಲಕ ಮೋಟರ್ ರಕ್ಷಣೆ',
+        '12V ಲೋ-ವೋಲ್ಟೇಜ್ ಸುರಕ್ಷಿತ ಸೆನ್ಸರ್‌ಗಳು — ಕುಟುಂಬಕ್ಕೆ 100% ಶಾಕ್-ಪ್ರೂಫ್ ಸುರಕ್ಷತೆ',
+        'ಮೈಸೂರು, ಹಾಸನ ಮತ್ತು ಬೆಂಗಳೂರಿನಲ್ಲಿ ನೇರ ಸೇವೆ ಮತ್ತು ಬೆಂಬಲ',
+      ],
+      unmuteBtn: 'ಶಬ್ದ ಆನ್ ಮಾಡಿ',
+      muteBtn: 'ಮ್ಯೂಟ್ ಮಾಡಿ',
+      fullscreenBtn: 'ಫುಲ್‌ಸ್ಕ್ರೀನ್',
+      orderWaBtn: 'Order Now on WhatsApp',
+      orderWaText:
+        'ನಮಸ್ಕಾರ RUVIX Control Systems! ನಾನು ವೀಡಿಯೊ ನೋಡಿದೆ ಮತ್ತು ರುವಿಕ್ಸ್ ಸ್ಮಾರ್ಟ್ ಆಟೋಮ್ಯಾಟಿಕ್ ವಾಟರ್ ಲೆವೆಲ್ ಕಂಟ್ರೋಲರ್ ಆರ್ಡರ್ ಮಾಡಲು ಬಯಸುತ್ತೇನೆ.',
+    },
     boxSection: {
       kicker: 'ಅಳವಡಿಕೆಗೆ ಸಿದ್ಧವಿರುವ ಸಂಪೂರ್ಣ ಪ್ಯಾಕೇಜ್',
       title: 'ಬಾಕ್ಸ್‌ನಲ್ಲಿ ಏನೇನು ಸಿಗುತ್ತದೆ & ಗುಣಮಟ್ಟದ ಗ್ಯಾರಂಟಿ',

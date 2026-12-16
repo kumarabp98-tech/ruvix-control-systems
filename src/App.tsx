@@ -26,6 +26,7 @@ import {
   useErpProducts,
 } from './data/erpStore';
 import { ResilientImage } from './components/ResilientImage';
+import { ProductInActionSection } from './components/ProductInActionSection';
 import { LedPanelSimulator } from './components/LedPanelSimulator';
 import { ReviewsSection } from './components/ReviewsSection';
 import { WiringAndFaqSection } from './components/WiringAndFaqSection';
@@ -359,6 +360,9 @@ export default function App() {
         </section>
 
         <div className="hoysala-divider" aria-hidden="true" />
+
+        {/* Product In Action — Permanent Auto-Playing Video Section */}
+        <ProductInActionSection lang={lang} />
 
         {/* What You Get in the Box + Industrial Quality Guarantee */}
         <section id="kit-quality" className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">

@@ -32,6 +32,10 @@ import { WiringAndFaqSection } from './components/WiringAndFaqSection';
 import { ReferralSection } from './components/ReferralSection';
 import { OrderAndWarrantySection } from './components/OrderAndWarrantySection';
 import { StaffBillingPortal } from './components/StaffBillingPortal';
+import {
+  WebsiteActivationGate,
+  isWebsiteActivated,
+} from './components/WebsiteActivationGate';
 
 const FEATURE_ICONS = [Zap, Factory, ToggleRight, Droplets] as const;
 
@@ -40,6 +44,7 @@ function isBillPath(pathname: string): boolean {
 }
 
 export default function App() {
+  const [isActivated, setIsActivated] = useState<boolean>(() => isWebsiteActivated());
   const [lang, setLang] = useState<Language>('en');
   const [prefilledRefCode, setPrefilledRefCode] = useState('');
   const [products] = useErpProducts();
@@ -79,6 +84,10 @@ export default function App() {
     }
     setShowBillingPortal(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  if (!isActivated) {
+    return <WebsiteActivationGate onUnlock={() => setIsActivated(true)} />;
   }
 
   if (showBillingPortal) {
